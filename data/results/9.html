@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cainiao App Mockup</title>
+    <style>
+        :root {
+            --primary-blue: #2E8CFF;
+            --bg-gray: #F6F7F9;
+            --text-main: #333333;
+            --text-secondary: #999999;
+            --card-white: #FFFFFF;
+            --status-bar-height: 44px;
+            --tab-bar-height: 65px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .iphone-container {
+            width: 375px;
+            height: 812px;
+            background: linear-gradient(to bottom, #D8EBFF 0%, #F6F7F9 25%, #F6F7F9 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: var(--status-bar-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .dynamic-island {
+            width: 110px;
+            height: 30px;
+            background: #000;
+            border-radius: 20px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+
+        /* Header */
+        .header {
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-tabs {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .header-tabs .active {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .header-tabs .inactive {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* Search Bar */
+        .search-container {
+            padding: 10px 16px;
+        }
+
+        .search-bar {
+            background: #fff;
+            height: 44px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            padding: 0 4px 0 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .search-input {
+            flex: 1;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Scroll Content */
+        .main-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 20px;
+        }
+
+        .main-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 16px;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 20%;
+        }
+
+        .action-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .action-label {
+            font-size: 11px;
+            color: #333;
+        }
+
+        /* Banner */
+        .banner-card {
+            margin: 0 16px 15px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .banner-text h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .banner-text span {
+            color: var(--primary-blue);
+        }
+
+        .banner-sub {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .banner-img {
+            width: 60px;
+            height: 60px;
+            background: #FFE5CC;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        /* Package Tracking Section */
+        .package-section {
+            background: #fff;
+            margin: 0 12px;
+            border-radius: 16px;
+            padding: 16px 12px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tab-title {
+            display: flex;
+            gap: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .tab-title .active {
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 2px;
+        }
+
+        .filter-chips {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .filter-chips::-webkit-scrollbar { display: none; }
+
+        .chip {
+            background: #F2F3F5;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            color: #666;
+        }
+
+        .chip.active {
+            background: #EAF4FF;
+            color: var(--primary-blue);
+        }
+
+        .status-group {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .status-group::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 10px;
+            bottom: 0;
+            width: 1px;
+            background: #D8E5F3;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .status-label {
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-red {
+            color: #FF4D4F;
+            font-size: 11px;
+            background: #FFF1F0;
+            padding: 1px 6px;
+            border-radius: 10px;
+        }
+
+        .package-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .express-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+            font-size: 10px;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-status {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .item-status span {
+            font-size: 13px;
+            font-weight: normal;
+            color: #666;
+            margin-left: 8px;
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .item-loc {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .history-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 0;
+            border-top: 1px solid #f0f0f0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Promotion Cards */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 12px 12px;
+        }
+
+        .promo-card {
+            background: #fff;
+            border-radius: 12px;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Bottom Nav */
+        .tab-bar {
+            height: var(--tab-bar-height);
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            position: relative;
+        }
+
+        .tab-item span {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .tab-item.active span {
+            color: var(--primary-blue);
+        }
+
+        .badge {
+            position: absolute;
+            top: -2px;
+            right: -10px;
+            background: #FF4D4F;
+            color: white;
+            font-size: 9px;
+            padding: 1px 5px;
+            border-radius: 8px;
+        }
+
+        .badge-hot {
+            background: #FF4D4F;
+            text-transform: uppercase;
+        }
+
+        .icon-svg {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="time">20:58</div>
+            <div class="dynamic-island"></div>
+            <div class="status-icons" style="display:flex; gap: 5px;">
+                <svg width="16" height="16" viewBox="0 0 24 24"><path fill="black" d="M12 21L1 10h5V3h12v7h5L12 21z"/></svg>
+                <span style="font-size: 12px;">85</span>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-tabs">
+                <span class="active">包裹管理</span>
+                <span class="inactive">| 去寄件</span>
+            </div>
+            <div class="header-icons">
+                <div>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12h10"/></svg>
+                    <div style="margin-top:2px">扫一扫</div>
+                </div>
+                <div>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
+                    <div style="margin-top:2px">出库码</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+            <div class="search-bar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#999" style="margin-right:8px"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <div class="search-input">查拼多多、抖音包裹</div>
+                <div class="add-btn">添加包裹</div>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Body -->
+        <div class="main-scroll">
+            <!-- Grid Menu -->
+            <div class="quick-actions">
+                <div class="action-item">
+                    <div class="action-icon" style="background: #4A90E2;">📦</div>
+                    <div class="action-label">取包裹</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon" style="background: #50ADEA;">✈️</div>
+                    <div class="action-label">寄包裹</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon" style="background: #FF8533;">😋</div>
+                    <div class="action-label">裹酱</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon" style="background: #7B68EE;">🧤</div>
+                    <div class="action-label">菜鸟市集</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon" style="background: #39C5BB;">💬</div>
+                    <div class="action-label">菜鸟问问</div>
+                </div>
+            </div>
+
+            <!-- Banner -->
+            <div class="banner-card">
+                <div class="banner-text">
+                    <h3>你收到了一条<span>求问</span>消息</h3>
+                    <div class="banner-sub">您的宝贵意见一定能帮到他们 <span style="color:#2E8CFF; text-decoration: underline;">立即查看</span></div>
+                </div>
+                <div class="banner-img" style="background: linear-gradient(135deg, #FFF, #FFE5CC); display: flex; align-items: center; justify-content: center; font-size: 30px;">🎁</div>
+                <div style="position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); display:flex; gap: 4px;">
+                    <div style="width:10px; height:3px; background:#2E8CFF; border-radius:2px;"></div>
+                    <div style="width:3px; height:3px; background:#DDD; border-radius:50%;"></div>
+                    <div style="width:3px; height:3px; background:#DDD; border-radius:50%;"></div>
+                </div>
+            </div>
+
+            <!-- Package List Section -->
+            <div class="package-section">
+                <div class="section-header">
+                    <div class="tab-title">
+                        <span class="active">查包裹</span>
+                        <span style="color:#666">寄退包裹·0</span>
+                    </div>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                </div>
+
+                <div class="filter-chips">
+                    <div class="chip active">全部·2</div>
+                    <div class="chip">待取件·0</div>
+                    <div class="chip">派送中·0</div>
+                    <div class="chip">运输中·0</div>
+                    <div class="chip">待发货·0</div>
+                    <div class="chip">已签收·2</div>
+                </div>
+
+                <div class="status-group">
+                    <div class="status-header">
+                        <div class="status-label">
+                            <span style="color:#2E8CFF; font-size: 16px;">🛡️</span> 近日签收·2
+                        </div>
+                        <div class="tag-red">学生 0 元寄 ▸</div>
+                    </div>
+
+                    <!-- JD Item -->
+                    <div class="package-item">
+                        <div class="express-logo" style="background: #E31D1A; flex-direction: column;">
+                            <div style="font-size:16px">JDL</div>
+                            <div style="font-size:8px">京东快递</div>
+                            <div style="background:white; color:#E31D1A; padding:0 2px; border-radius:2px; margin-top:2px; font-size:7px">Express</div>
+                        </div>
+                        <div class="item-content">
+                            <div class="item-status">已签收 <span>03-03 19:02 签收</span></div>
+                            <div class="item-desc">手机尾号 0652 的包裹</div>
+                            <div class="item-loc">京东快递 | 已从菜鸟驿站取出</div>
+                        </div>
+                        <div style="color:#DDD; font-size:20px">⋮</div>
+                    </div>
+
+                    <!-- Yunda Item -->
+                    <div class="package-item">
+                        <div class="express-logo" style="background: #FFD200; color: #333; position: relative;">
+                            <div style="text-align:center">
+                                <div style="font-weight:bold">韵达</div>
+                                <div style="font-size:7px">EXPRESS</div>
+                            </div>
+                        </div>
+                        <div class="item-content">
+                            <div class="item-status">已签收 <span>03-03 19:02 签收</span></div>
+                            <div class="item-desc" style="color:#2E8CFF">运单号添加的包裹</div>
+                            <div class="item-loc">韵达快递 | 已从代收点取出</div>
+                        </div>
+                        <div style="color:#DDD; font-size:20px">⋮</div>
+                    </div>
+
+                    <div class="history-btn">
+                        <div style="display:flex; align-items:center; gap:8px">
+                            <span style="background:#2E8CFF; color:white; border-radius:50%; width:16px; height:16px; font-size:10px; display:flex; align-items:center; justify-content:center">📦</span>
+                            全部包裹
+                        </div>
+                        <div style="color:var(--primary-blue)">15件 <span style="font-size:12px">›</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Promo Cards -->
+            <div class="promo-grid">
+                <div class="promo-card" style="background: #E8F4FF; border: 1px solid #D1E9FF;">
+                   <div style="padding: 10px;">
+                       <div style="font-weight:bold; font-size:15px; color:#333">热销皮肤</div>
+                       <div style="font-size:10px; color:#666">每日上新让你选不停</div>
+                   </div>
+                   <div style="position:absolute; bottom:0; width:100%; height:120px; background: #FFF; border-radius: 8px 8px 0 0;"></div>
+                </div>
+                <div class="promo-card" style="background: #333;">
+                   <div style="height:100%; display:flex; align-items:center; justify-content:center; color:white; font-size:40px;">👤</div>
+                   <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:rgba(0,0,0,0.6); padding:4px 10px; border-radius:15px; white-space:nowrap; font-size:11px; display:flex; align-items:center; gap:5px">
+                       新人送裹酱 <span style="color:#FFD200">+100 裹酱 ›</span>
+                   </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Tab Bar -->
+        <div class="tab-bar">
+            <div class="tab-item active">
+                <div class="icon-svg">
+                   <svg viewBox="0 0 24 24" fill="var(--primary-blue)"><circle cx="12" cy="12" r="8"/></svg>
+                </div>
+                <span>首页</span>
+            </div>
+            <div class="tab-item">
+                <div class="icon-svg">
+                   <svg viewBox="0 0 24 24" fill="#666"><path d="M12 2L2 12l10 10 10-10L12 2zm0 15a5 5 0 110-10 5 5 0 010 10z"/></svg>
+                </div>
+                <div class="badge badge-hot">hot</div>
+                <span>发现</span>
+            </div>
+            <div class="tab-item">
+                <div class="icon-svg">
+                   <svg viewBox="0 0 24 24" fill="#666"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M12 9v6"/></svg>
+                </div>
+                <span>购物券</span>
+            </div>
+            <div class="tab-item">
+                <div class="icon-svg">
+                   <svg viewBox="0 0 24 24" fill="#666"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                </div>
+                <div class="badge">99+</div>
+                <span>消息</span>
+            </div>
+            <div class="tab-item">
+                <div class="icon-svg">
+                   <svg viewBox="0 0 24 24" fill="#666"><circle cx="12" cy="8" r="4"/><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/></svg>
+                </div>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

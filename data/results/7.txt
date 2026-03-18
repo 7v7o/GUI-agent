@@ -1,0 +1,9 @@
+The screenshot shows an iOS Stopwatch application interface in dark mode. 
+1. **Overall Structure**: The layout is a vertical column structure. At the top is the system status bar. Below that is a large, centered time display. Below the time are two circular control buttons (Reset and Start) with pagination dots between them. Underneath the buttons is a scrollable list of lap times. At the very bottom is a floating, pill-shaped tab bar for navigation.
+2. **Color System**: The background is pure black (`#000000`). Primary text is white (`#FFFFFF`). The 'Reset' button is dark gray (`#333333`). The 'Start' button has a dark green background (`#1C321C`) and bright green text (`#44C051`). The bottom tab bar is an elevated dark gray (`#1C1C1E`). The active tab uses orange (`#FF9F0A`) for text and icon coloring. List dividers are a very dark gray (`#222222`).
+3. **Key Components**: 
+   - **Status Bar**: Contains time (20:54), a Dynamic Island simulation (with a mini album cover and audio waveform), and system icons (signal, wifi, battery with '85' inside).
+   - **Timer Display**: Very large, thin font showing '03:40.60'.
+   - **Control Buttons**: Two large circular buttons. Left is '复位' (Reset), right is '启动' (Start).
+   - **Lap List**: A scrollable area showing individual lap records ('分段 2' and '分段 1') with corresponding times.
+   - **Tab Bar**: Floating at the bottom, containing four icons: World Clock, Alarm, Stopwatch (active, highlighted in orange), and Timer.

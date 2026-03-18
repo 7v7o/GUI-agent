@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>iOS 闹钟界面还原</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --text-muted: #8e8e93;
+            --orange: #ff9f0a;
+            --gray-btn: #1c1c1e;
+            --divider: #38383a;
+            --tab-bg: rgba(28, 28, 30, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* --- Header --- */
+        .header {
+            padding: 10px 16px;
+            flex-shrink: 0;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 44px;
+        }
+
+        .btn-round {
+            background: var(--gray-btn);
+            color: var(--orange);
+            border: none;
+            border-radius: 18px;
+            padding: 4px 12px;
+            font-size: 14px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-plus {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            padding: 0;
+            font-size: 24px;
+        }
+
+        .header-title {
+            font-size: 34px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* --- Scrollable Body --- */
+        .scroll-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 16px 120px;
+            scrollbar-width: none;
+        }
+
+        .scroll-body::-webkit-scrollbar { display: none; }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 600;
+            margin: 24px 0 8px;
+            gap: 8px;
+        }
+
+        .section-label svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 0.5px solid var(--divider);
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .time-val {
+            font-size: 56px;
+            font-weight: 200;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .time-sub {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-top: -4px;
+        }
+
+        .sleep-item .time-val {
+            font-size: 34px;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        /* --- iOS Toggle Switch --- */
+        .toggle {
+            width: 51px;
+            height: 31px;
+            background: #39393d;
+            border-radius: 15.5px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 27px;
+            height: 27px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .change-btn {
+            background: var(--gray-btn);
+            color: var(--orange);
+            border: none;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .other-header {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 32px 0 8px;
+        }
+
+        /* --- Tab Bar --- */
+        .tab-bar-container {
+            position: fixed;
+            bottom: 25px;
+            left: 16px;
+            right: 16px;
+            z-index: 100;
+        }
+
+        .tab-bar {
+            background: var(--tab-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            height: 64px;
+            border-radius: 32px;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            gap: 4px;
+        }
+
+        .tab-item.active {
+            color: var(--orange);
+        }
+
+        .tab-item span {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .tab-item svg {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-top">
+            <button class="btn-round">编辑</button>
+            <button class="btn-round btn-plus">+</button>
+        </div>
+        <h1 class="header-title">闹钟</h1>
+    </header>
+
+    <main class="scroll-body">
+        <div class="section-label">
+            <svg viewBox="0 0 24 24"><path d="M2 20h20v2H2v-2zm2-2h16v-6H4v6zM20 8.5c0-.8-.7-1.5-1.5-1.5s-1.5.7-1.5 1.5.7 1.5 1.5 1.5 1.5-.7 1.5-1.5zM4 10V7h2V4h12v3h2v3H4z"/></svg>
+            睡眠 | 起床闹钟
+        </div>
+        <div class="list-item sleep-item">
+            <div class="time-box">
+                <div class="time-val">无闹钟</div>
+            </div>
+            <button class="change-btn">更改</button>
+        </div>
+
+        <div class="other-header">其他</div>
+
+        <div class="list-item">
+            <div class="time-box">
+                <div class="time-val">02:01</div>
+                <div class="time-sub">闹钟</div>
+            </div>
+            <div class="toggle"></div>
+        </div>
+
+        <div class="list-item">
+            <div class="time-box">
+                <div class="time-val">06:00</div>
+                <div class="time-sub">闹钟</div>
+            </div>
+            <div class="toggle"></div>
+        </div>
+
+        <div class="list-item">
+            <div class="time-box">
+                <div class="time-val">06:30</div>
+                <div class="time-sub">闹钟</div>
+            </div>
+            <div class="toggle"></div>
+        </div>
+
+        <div class="list-item">
+            <div class="time-box">
+                <div class="time-val">06:35</div>
+                <div class="time-sub">闹钟</div>
+            </div>
+            <div class="toggle"></div>
+        </div>
+
+        <div class="list-item">
+            <div class="time-box">
+                <div class="time-val">06:40</div>
+                <div class="time-sub">闹钟</div>
+            </div>
+            <div class="toggle"></div>
+        </div>
+
+        <div class="list-item">
+            <div class="time-box">
+                <div class="time-val">06:50</div>
+                <div class="time-sub">闹钟</div>
+            </div>
+            <div class="toggle"></div>
+        </div>
+    </main>
+
+    <div class="tab-bar-container">
+        <nav class="tab-bar">
+            <a href="#" class="tab-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M12 7c2 1 3 3 3 5s-1 4-3 5M12 7c-2 1-3 3-3 5s1 4 3 5"/></svg>
+                <span>世界时钟</span>
+            </a>
+            <a href="#" class="tab-item active">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2"/></svg>
+                <span>闹钟</span>
+            </a>
+            <a href="#" class="tab-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2h4"/></svg>
+                <span>秒表</span>
+            </a>
+            <a href="#" class="tab-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></svg>
+                <span>计时器</span>
+            </a>
+        </nav>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no'>
+<style>
+:root { --primary: #ea2f5e; --bg: #f5f5f5; --text-main: #222; --text-sub: #666; --price: #ff4a26; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+body { background: #333; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
+.app-container { width: 100vw; max-width: 430px; height: 100%; background: var(--bg); display: flex; flex-direction: column; position: relative; overflow: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+.scroll-body { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+.scroll-body::-webkit-scrollbar { display: none; }
+
+/* Top Header */
+.top-bg { background: linear-gradient(180deg, #ea2f5e 0%, #eb3763 60%, var(--bg) 100%); padding: 12px 14px 40px; position: relative; }
+.status-bar { display: flex; justify-content: space-between; color: white; font-size: 15px; font-weight: 600; align-items: center; margin-bottom: 12px; }
+.island { width: 110px; height: 32px; background: black; border-radius: 16px; position: absolute; left: 50%; transform: translateX(-50%); top: 8px; }
+.status-icons { display: flex; gap: 5px; align-items: center; }
+.location { color: white; font-size: 14px; display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+
+/* Search */
+.search-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.search-box { flex: 1; height: 42px; background: white; border-radius: 21px; display: flex; align-items: center; padding: 4px 4px 4px 14px; }
+.search-text { font-size: 14px; color: var(--text-main); flex: 1; }
+.tag-orange { font-size: 10px; color: #ff6b00; background: #ffeee0; padding: 2px 4px; border-radius: 4px; margin-right: 8px; }
+.btn-search { background: #e4334f; color: white; font-size: 14px; border-radius: 17px; padding: 0 16px; height: 34px; display: flex; justify-content: center; align-items: center; font-weight: 500; }
+
+/* Banners */
+.banners { display: flex; gap: 8px; }
+.banner-card { border-radius: 10px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.banner-left { width: 22%; background: linear-gradient(180deg, #e0f2fe, #ffffff); padding: 8px 0 0; }
+.banner-mid { flex: 1; background: linear-gradient(90deg, #ff3c6a, #ff719a); padding: 10px; align-items: flex-start; }
+.banner-right { width: 22%; background: linear-gradient(180deg, #fce7f3, #ffffff); padding: 8px 0 0; }
+.img-placeholder { width: 44px; height: 44px; background: #004d99; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-size: 8px; text-align: center; }
+.banner-pill { background: linear-gradient(90deg, #ff2a55, #ff5c77); color: white; font-size: 10px; padding: 3px 6px; border-radius: 8px 8px 0 0; width: 100%; text-align: center; margin-top: 6px; }
+.mid-title { color: white; font-size: 14px; font-weight: bold; margin-bottom: 2px; }
+.mid-sub { color: white; font-size: 20px; font-weight: 900; margin-bottom: 8px; letter-spacing: 1px; }
+.mid-btn { display: flex; background: white; border-radius: 12px; overflow: hidden; align-items: center; }
+.mid-btn-left { background: #e0f0ff; color: #0066cc; font-size: 10px; padding: 4px 6px; font-weight: bold; }
+.mid-btn-right { color: #333; font-size: 10px; padding: 4px 6px; display: flex; align-items: center; gap: 2px; }
+
+/* Grid Menu */
+.grid-menu { background: white; border-radius: 20px 20px 0 0; padding: 16px 10px 20px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 0; margin-top: -30px; position: relative; z-index: 2; }
+.grid-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.icon-box { width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; font-size: 28px; }
+.grid-text { font-size: 12px; color: var(--text-main); }
+.indicator { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+.dot { height: 4px; border-radius: 2px; }
+.dot.active { width: 12px; background: #ffd000; }
+.dot.inactive { width: 4px; background: #e0e0e0; }
+
+/* Feed Section */
+.feed-container { padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--bg); }
+.feed-col { display: flex; flex-direction: column; gap: 10px; }
+.card { background: white; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card-header { padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+.card-title { font-size: 15px; font-weight: bold; color: var(--text-main); display: flex; align-items: center; gap: 4px; }
+.live-tag { font-size: 10px; color: #ff2a55; display: flex; align-items: center; gap: 2px; }
+.feed-img-lg { height: 160px; background: linear-gradient(180deg, #6c8c6d, #425943); position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; }
+.img-tag { position: absolute; bottom: 8px; left: 8px; background: #ff6b00; color: white; font-size: 10px; padding: 2px 4px; border-radius: 4px; }
+.card-body { padding: 10px; }
+.item-title { font-size: 13px; color: var(--text-main); line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.price-row { display: flex; align-items: baseline; gap: 4px; }
+.price-symbol { color: var(--price); font-size: 12px; }
+.price-num { color: var(--price); font-size: 18px; font-weight: bold; }
+.price-old { color: #999; font-size: 11px; text-decoration: line-through; }
+.discount-tag { color: var(--price); font-size: 10px; border: 1px solid #ffb3a7; padding: 0 4px; border-radius: 4px; margin-left: auto; }
+
+.sub-item { display: flex; gap: 8px; padding: 0 10px 12px; }
+.sub-img { width: 65px; height: 65px; border-radius: 6px; flex-shrink: 0; }
+.sub-info { display: flex; flex-direction: column; justify-content: space-between; }
+.sub-title { font-size: 12px; color: var(--text-main); line-height: 1.4; }
+.sub-tag { color: var(--price); background: #ffeee0; font-size: 10px; padding: 2px 4px; border-radius: 4px; width: fit-content; }
+
+/* Bottom TabBar */
+.tabbar { height: 65px; background: white; border-top: 1px solid #eee; display: flex; justify-content: space-around; padding-top: 8px; flex-shrink: 0; padding-bottom: max(env(safe-area-inset-bottom), 10px); }
+.tab-item { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; width: 50px; }
+.tab-icon { font-size: 24px; display: flex; justify-content: center; align-items: center; width: 28px; height: 28px; }
+.tab-text { font-size: 10px; color: var(--text-sub); }
+.tab-item.active .tab-text { color: var(--text-main); font-weight: bold; }
+.badge { position: absolute; top: -4px; right: 4px; background: #ff3b30; color: white; font-size: 10px; height: 16px; min-width: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 1.5px solid white; font-weight: bold; }
+.meituan-logo { background: #ffd000; width: 28px; height: 28px; border-radius: 50%; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; color: #222; }
+
+/* Side Tab */
+.side-tab { position: absolute; right: 0; top: 65%; background: rgba(255,255,255,0.85); color: #999; font-size: 10px; padding: 8px 4px; border-radius: 8px 0 0 8px; writing-mode: vertical-lr; letter-spacing: 2px; box-shadow: -2px 0 5px rgba(0,0,0,0.05); z-index: 10; }
+</style>
+</head>
+<body>
+<div class='app-container'>
+    <div class='scroll-body'>
+        <div class='top-bg'>
+            <div class='island'></div>
+            <div class='status-bar'>
+                <span>20:55</span>
+                <div class='status-icons'>
+                    <svg width='16' height='16' viewBox='0 0 24 24' fill='white'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.22.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'/></svg>
+                    <svg width='16' height='16' viewBox='0 0 24 24' fill='white'><path d='M12 3C6.95 3 3.15 4.85 0 7.23L12 22 24 7.23C20.85 4.85 17.05 3 12 3z'/></svg>
+                    <svg width='20' height='12' viewBox='0 0 24 14' fill='white'><rect x='1' y='1' width='20' height='12' rx='3' stroke='white' stroke-width='2' fill='none'/><rect x='3' y='3' width='16' height='8' rx='1' fill='white'/><path d='M22 4h1v6h-1V4z' fill='white'/><text x='11' y='10' font-size='9' fill='#ea2f5e' font-weight='bold' text-anchor='middle'>85</text></svg>
+                </div>
+            </div>
+            <div class='location'>
+                <svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'><path d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/><circle cx='12' cy='10' r='3'/></svg>
+                电子科技大学 (清水河校区) >
+            </div>
+            <div class='search-row'>
+                <div class='search-box'>
+                    <span class='search-text'>瑞幸咖啡招牌10选1</span>
+                    <span class='tag-orange'>限时抢</span>
+                    <div class='btn-search'>搜索</div>
+                </div>
+                <svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'><path d='M6 4H4v2m14-2h2v2M6 20H4v-2m14 2h2v-2' /><line x1='4' y1='12' x2='20' y2='12'/></svg>
+            </div>
+            <div class='banners'>
+                <div class='banner-card banner-left'>
+                    <div class='img-placeholder'>超级巅峰之夜</div>
+                    <div class='banner-pill'>去巅峰之夜</div>
+                </div>
+                <div class='banner-card banner-mid'>
+                    <div class='mid-title'><span style='background:white;color:#ff3c6a;border-radius:50%;padding:0 2px;margin-right:2px;font-size:10px;'>18</span>会员惊喜日</div>
+                    <div class='mid-sub'>抢权益无限次</div>
+                    <div class='mid-btn'>
+                        <div class='mid-btn-left'>🚴 白金会员</div>
+                        <div class='mid-btn-right'>抢免费骑行享无限次 ></div>
+                    </div>
+                </div>
+                <div class='banner-card banner-right'>
+                    <div class='img-placeholder' style='background:#ffecd2;color:#d35400;'>Burger</div>
+                    <div class='banner-pill'>塔斯汀免单</div>
+                </div>
+            </div>
+        </div>
+
+        <div class='grid-menu'>
+            <div class='grid-item'><div class='icon-box'>🐰</div><span class='grid-text'>外卖</span></div>
+            <div class='grid-item'><div class='icon-box'>🎫</div><span class='grid-text'>团购</span></div>
+            <div class='grid-item'><div class='icon-box'>🏨</div><span class='grid-text'>酒店民宿</span></div>
+            <div class='grid-item'><div class='icon-box'>⚡</div><span class='grid-text'>闪购</span></div>
+            <div class='grid-item'><div class='icon-box'>💊</div><span class='grid-text'>看病买药</span></div>
+            <div class='grid-item'><div class='icon-box'>🍴</div><span class='grid-text'>美食</span></div>
+            <div class='grid-item'><div class='icon-box'>🎤</div><span class='grid-text'>休闲玩乐</span></div>
+            <div class='grid-item'><div class='icon-box'>🍲</div><span class='grid-text'>拼好饭</span></div>
+            <div class='grid-item'><div class='icon-box'>🏃</div><span class='grid-text'>跑腿</span></div>
+            <div class='grid-item'><div class='icon-box'>🎬</div><span class='grid-text'>电影演出</span></div>
+            <div class='grid-item'><div class='icon-box'>✈️</div><span class='grid-text'>机票火车票</span></div>
+            <div class='grid-item'><div class='icon-box'>🍎</div><span class='grid-text'>蔬菜水果</span></div>
+            <div class='grid-item'><div class='icon-box'>🦶</div><span class='grid-text'>按摩足疗</span></div>
+            <div class='grid-item'><div class='icon-box'>🎮</div><span class='grid-text'>团团赚</span></div>
+            <div class='grid-item'><div class='icon-box'>🎛️</div><span class='grid-text'>更多服务</span></div>
+            <div class='indicator'>
+                <div class='dot active'></div><div class='dot inactive'></div>
+            </div>
+        </div>
+
+        <div class='feed-container'>
+            <div class='feed-col'>
+                <div class='card'>
+                    <div class='card-header'>
+                        <span class='card-title'>美团直播 <svg width='12' height='12' viewBox='0 0 24 24' fill='#ff2a55'><rect x='2' y='2' width='20' height='20' rx='4'/><path d='M8 8v8l8-4-8-4z' fill='white'/></svg></span>
+                        <span class='live-tag'>3.84万观看 ></span>
+                    </div>
+                    <div class='feed-img-lg'>
+                        <span style='font-size:24px;font-weight:bold;letter-spacing:2px;margin-bottom:4px;'>单人自助</span>
+                        <span style='font-size:12px;opacity:0.9;'>畅吃无限 酸辣过瘾</span>
+                        <div class='img-tag'>团购</div>
+                    </div>
+                    <div class='card-body'>
+                        <div class='item-title'>寻山巡... | 【无限畅吃】单人云</div>
+                        <div class='price-row'>
+                            <span class='price-symbol'>¥</span><span class='price-num'>49</span>
+                            <span class='price-old'>¥256</span>
+                            <span class='discount-tag'>已减 207元</span>
+                        </div>
+                    </div>
+                </div>
+                <div class='card' style='height: 150px; background: #b08d6a;'>
+                    <!-- Wrap Image Placeholder -->
+                </div>
+            </div>
+            <div class='feed-col'>
+                <div class='card'>
+                    <div class='card-header'>
+                        <span class='card-title'>特价团 <span style='background:#ff4a26;color:white;font-size:10px;padding:2px 4px;border-radius:4px;font-weight:normal;'>天天有低价</span></span>
+                        <span style='color:#999;font-size:12px;'>></span>
+                    </div>
+                    <div class='sub-item'>
+                        <div class='sub-img' style='background: linear-gradient(135deg, #e0f2e9, #a8d5ba);'></div>
+                        <div class='sub-info'>
+                            <div class='sub-title'>树夏 羽衣甘蓝牛油果奇亚籽燕麦</div>
+                            <div class='sub-tag'>已减 4.1元</div>
+                            <div class='price-row'>
+                                <span class='price-symbol'>¥</span><span class='price-num'>19.9</span>
+                                <span class='price-old'>¥24</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='sub-item'>
+                        <div class='sub-img' style='background: linear-gradient(135deg, #fce4ce, #e6a87c);'></div>
+                        <div class='sub-info'>
+                            <div class='sub-title'>燃情花雕醉鸡【招牌推荐】双人套</div>
+                            <div class='sub-tag' style='color:#ea2f5e;border:1px solid #ea2f5e;background:transparent;'>30天最低价</div>
+                            <div class='price-row'>
+                                <span class='price-symbol'>¥</span><span class='price-num'>66</span>
+                                <span class='price-old'>¥183</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class='card' style='height: 150px; background: #e02e24; display:flex; justify-content:center; align-items:center;'>
+                    <span style='font-size: 80px;'>⛄</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class='side-tab'>资质与规则</div>
+
+    <div class='tabbar'>
+        <div class='tab-item active'>
+            <div class='meituan-logo'>美团</div>
+            <span class='tab-text'>美团</span>
+        </div>
+        <div class='tab-item'>
+            <div class='tab-icon'>📺</div>
+            <span class='tab-text'>视频</span>
+            <div class='badge'>3</div>
+        </div>
+        <div class='tab-item'>
+            <div class='tab-icon'>💬</div>
+            <span class='tab-text'>消息</span>
+            <div class='badge'>2</div>
+        </div>
+        <div class='tab-item'>
+            <div class='tab-icon'>🛒</div>
+            <span class='tab-text'>购物车</span>
+        </div>
+        <div class='tab-item'>
+            <div class='tab-icon'>😊</div>
+            <span class='tab-text'>我的</span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

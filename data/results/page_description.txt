@@ -1,0 +1,12 @@
+The screenshot depicts the home screen of the Alipay mobile app. The layout is structured vertically with a fixed header and bottom navigation bar, and a scrollable central content area. 
+
+1. **Header & Status Bar**: At the very top, a black 'Dynamic Island' pill is visible. The status bar shows '20:55', signal icons, and '85%' battery. Below this, the header features a blue background with '成都 阴 11°C' on the left, a white search bar containing the text '股票' and a '搜索' button on the right, and a '+' icon.
+2. **Main Action Grid**: Four large white icons for '扫一扫' (Scan), '收付款' (Pay/Receive), '出行' (Transport - with a '去哪玩' badge), and '卡包' (Cards) are arranged horizontally on the blue background.
+3. **Promotional Banner**: A large, visually rich banner for '支付红包' (Alipay Red Packet) with a '5元' amount and a '立即去' (Go Now) call-to-action button. It has a light pink/white gradient background.
+4. **Service Grid**: A 5x2 grid of service icons including '支付宝荷包', '余额宝', '蚂蚁森林' (with a 120g badge), '蚂蚁庄园', '手机营业厅', '闪购极速版', '芭芭农场', '青春特权', and '更多'.
+5. **Commonly Used (常用)**: A horizontal scrollable section showing mini-app icons like '淘宝闪购', '支付宝校园', '海底捞火锅', 'U净', and '哈啰出行'.
+6. **Recent Messages (最近消息)**: A card-style list showing notifications from '蚂蚁森林' and '支付宝小荷包', with a '5条新消息' indicator.
+7. **University Card**: A specialized card for '电子科技大学' (UESTC) featuring '校园课程表' and '校园社区' links.
+8. **Bottom Tab Bar**: Four navigation items: '推荐' (Active, blue), '理财', '消息' (with a red badge '6'), and '我的'.
+
+The color scheme is dominated by Alipay's signature blue (#1677FF) at the top, transitioning to a clean white background for the content cards. Text is primarily black or dark grey, with red used for badges and highlights.

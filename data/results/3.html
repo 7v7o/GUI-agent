@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chengdu Metro App Replica</title>
+<style>
+  :root {
+    --bg-color: #f4f5f8;
+    --theme-red: #c62319;
+    --theme-red-light: #e13c2f;
+    --text-main: #333333;
+    --text-sub: #888888;
+    --text-light: #b0b0b0;
+    --tab-active: #00A1E9;
+    --white: #ffffff;
+    --border-color: #eeeeee;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  
+  body {
+    background-color: #333; /* Dark background to frame the mobile view */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  #app-container {
+    width: 100%;
+    max-width: 390px;
+    height: 844px; /* Typical mobile screen height */
+    background-color: var(--bg-color);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    color: var(--white);
+    z-index: 100;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .status-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .status-left svg {
+    fill: #00A1E9;
+    width: 14px;
+    height: 14px;
+  }
+  .status-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 30px;
+    background: #000;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 10px;
+  }
+  .island-cam {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #444, #111);
+  }
+  .island-sensor {
+    display: flex;
+    gap: 3px;
+  }
+  .sensor-dot {
+    width: 4px;
+    height: 14px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.3);
+  }
+  .sensor-dot:nth-child(2) { height: 10px; margin-top: 2px; }
+  .status-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .battery {
+    display: flex;
+    align-items: center;
+    background-color: #34C759;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    gap: 2px;
+  }
+
+  /* Header Background */
+  .header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 320px;
+    background: linear-gradient(180deg, var(--theme-red) 0%, var(--theme-red-light) 50%, rgba(225,60,47,0.8) 80%, transparent 100%);
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-pattern {
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    top: -20%;
+    left: -25%;
+    background: radial-gradient(circle at center, rgba(255,215,0,0.1) 0%, transparent 60%);
+    opacity: 0.5;
+  }
+
+  /* Scrollable Content */
+  .content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 90px; /* Space for tab bar */
+  }
+  .content-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Top Info Area */
+  .top-info {
+    margin-top: 55px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--white);
+  }
+  .greeting {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .top-actions {
+    display: flex;
+    gap: 15px;
+  }
+  .action-icon {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .action-icon svg {
+    fill: var(--white);
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Promo Section */
+  .promo-section {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--white);
+  }
+  .horse-placeholder {
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, #FFE4B5 30%, transparent 70%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .horse-placeholder::after {
+    content: '\1F434'; /* Horse emoji as placeholder */
+    font-size: 80px;
+  }
+  .promo-text {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .promo-year {
+    font-style: italic;
+    font-size: 20px;
+  }
+  .promo-char {
+    font-size: 28px;
+    font-family: 'Kaiti', serif;
+    color: #FFD700;
+    margin: 0 4px;
+  }
+
+  /* Main Grid Card */
+  .main-card {
+    margin: 15px 15px 0;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    padding: 20px 0 0;
+    position: relative;
+  }
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 20px;
+    padding: 0 10px;
+  }
+  .grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .icon-wrapper svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--white);
+  }
+  .grid-text {
+    font-size: 12px;
+    color: var(--text-main);
+  }
+  
+  /* Specific Icon Colors */
+  .ic-bg-1 { background: linear-gradient(135deg, #FFB15E, #FF8A3C); }
+  .ic-bg-2 { background: linear-gradient(135deg, #50C8FF, #1EA1FF); }
+  .ic-bg-3 { background: linear-gradient(135deg, #FFC97A, #FFA34C); }
+  .ic-bg-4 { background: linear-gradient(135deg, #4DB9FF, #1A94FF); }
+  .ic-bg-5 { background: linear-gradient(135deg, #9C78FF, #6A45FF); }
+  .ic-bg-6 { background: linear-gradient(135deg, #84E23C, #56C015); }
+  .ic-bg-7 { background: linear-gradient(135deg, #FFB966, #FF912A); }
+  .ic-bg-8 { background: linear-gradient(135deg, #FF5B5B, #E82E2E); }
+
+  /* Pagination Indicator */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+  }
+  .dot {
+    width: 20px;
+    height: 3px;
+    background: var(--tab-active);
+    border-radius: 1.5px;
+  }
+  .dot.inactive {
+    width: 15px;
+    background: #E0E0E0;
+    margin-left: 4px;
+  }
+
+  /* Notice Bar */
+  .notice-bar {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border-top: 1px solid var(--border-color);
+  }
+  .notice-icon {
+    width: 16px;
+    height: 16px;
+    fill: #666;
+    margin-right: 8px;
+  }
+  .notice-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text-main);
+  }
+  .notice-arrow {
+    width: 12px;
+    height: 12px;
+    fill: #ccc;
+  }
+
+  /* Location Setup Card */
+  .location-card {
+    margin: 12px 15px;
+    background: var(--white);
+    border-radius: 12px;
+    display: flex;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .loc-item {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #D3D3D3;
+  }
+  .loc-divider {
+    width: 1px;
+    background-color: var(--border-color);
+  }
+  .loc-item svg {
+    width: 16px;
+    height: 16px;
+    fill: #D3D3D3;
+  }
+
+  /* Horizontal Banners */
+  .banners-container {
+    display: flex;
+    padding: 0 15px;
+    gap: 12px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+  }
+  .banners-container::-webkit-scrollbar {
+    display: none;
+  }
+  .banner {
+    flex: 0 0 280px;
+    height: 120px;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .banner-green {
+    background: linear-gradient(135deg, #6BEA6B 0%, #A2F33C 100%);
+    color: var(--white);
+  }
+  .banner-green::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255,255,255,0.2);
+    transform: rotate(45deg);
+  }
+  .banner-red {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+    color: var(--white);
+    flex: 0 0 200px; /* Partial view */
+  }
+  .banner-subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 4px;
+  }
+  .banner-title {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .banner-eng {
+    font-size: 10px;
+    opacity: 0.7;
+  }
+
+  /* News Section */
+  .news-section {
+    padding: 0 15px 20px;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 12px;
+  }
+  .news-card {
+    width: 100%;
+    height: 160px;
+    border-radius: 12px;
+    background: linear-gradient(to bottom, #4A5568, #2D3748);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+  }
+  .news-card::before {
+    content: 'Image Placeholder: Escalator to Line 1';
+  }
+
+  /* Bottom Tab Bar */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: var(--white);
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding-top: 10px;
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    z-index: 100;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-sub);
+    font-size: 10px;
+    flex: 1;
+    cursor: pointer;
+  }
+  .tab-item.active {
+    color: var(--tab-active);
+  }
+  .tab-icon {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+  
+  /* Center Floating Button */
+  .tab-center-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+  .center-button-bg {
+    position: absolute;
+    top: -25px;
+    width: 60px;
+    height: 60px;
+    background: var(--white);
+    border-radius: 50%;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-button {
+    width: 50px;
+    height: 50px;
+    background: #666;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-button svg {
+    width: 26px;
+    height: 26px;
+    fill: var(--white);
+  }
+  .center-text {
+    position: absolute;
+    bottom: -18px;
+    font-size: 10px;
+    color: var(--text-sub);
+  }
+
+</style>
+</head>
+<body>
+
+<div id="app-container">
+  
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="status-left">
+      <span>20:57</span>
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 22l10-3 10 3L12 2z"/></svg>
+    </div>
+    <div class="status-center">
+      <div class="island-cam"></div>
+      <div class="island-sensor">
+        <div class="sensor-dot"></div>
+        <div class="sensor-dot"></div>
+        <div class="sensor-dot"></div>
+        <div class="sensor-dot"></div>
+      </div>
+    </div>
+    <div class="status-right">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M2 22h20V2z"/></svg>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M12 3C6.5 3 2 6.5 2 6.5l10 12.5 10-12.5S17.5 3 12 3z"/></svg>
+      <div class="battery">
+        <svg viewBox="0 0 24 24" width="10" height="10" fill="white"><path d="M13 2v9h5L8 22v-9H3l5-11z"/></svg>
+        <span>85</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Background -->
+  <div class="header-bg">
+    <div class="bg-pattern"></div>
+  </div>
+
+  <!-- Scrollable Body -->
+  <div class="content-scroll">
+    
+    <!-- Top Greeting & Icons -->
+    <div class="top-info">
+      <div class="greeting">Hi，晚上好</div>
+      <div class="top-actions">
+        <div class="action-icon">
+          <svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+        </div>
+        <div class="action-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promo Graphic -->
+    <div class="promo-section">
+      <div class="horse-placeholder"></div>
+      <div class="promo-text">
+        <span class="promo-year">2026</span> 成都地铁 <span class="promo-char">馬</span> 年生肖纪念票
+      </div>
+    </div>
+
+    <!-- Grid Card -->
+    <div class="main-card">
+      <div class="grid-container">
+        <div class="grid-item">
+          <div class="icon-wrapper ic-bg-1">
+            <svg viewBox="0 0 24 24"><path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zm0 2c3.71 0 5.13.46 5.67 1H6.33C6.87 4.46 8.29 4 12 4zm0 13.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm6-4.5H6V7h12v8z"/></svg>
+          </div>
+          <span class="grid-text">站点详情</span>
+        </div>
+        <div class="grid-item">
+          <div class="icon-wrapper ic-bg-2">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8 2 4 2.5 4 6v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h12v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zm-4 13c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm8 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm-9-5h10V7H7v3z"/></svg>
+          </div>
+          <span class="grid-text">列车位置</span>
+        </div>
+        <div class="grid-item">
+          <div class="icon-wrapper ic-bg-3">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <span class="grid-text">便民信息</span>
+        </div>
+        <div class="grid-item">
+          <div class="icon-wrapper ic-bg-4">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 12H7v-2h10v2zm0-3H7V9h10v2zm0-3H7V6h10v2z"/></svg>
+          </div>
+          <span class="grid-text">乘客监督</span>
+        </div>
+        <div class="grid-item">
+          <div class="icon-wrapper ic-bg-5">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          </div>
+          <span class="grid-text">首末班车</span>
+        </div>
+        <div class="grid-item">
+          <div class="icon-wrapper ic-bg-6">
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          </div>
+          <span class="grid-text">失物招领</span>
+        </div>
+        <div class="grid-item">
+          <div class="icon-wrapper ic-bg-7">
+            <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+          </div>
+          <span class="grid-text">乘车须知</span>
+        </div>
+        <div class="grid-item">
+          <div class="icon-wrapper ic-bg-8">
+            <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+          </div>
+          <span class="grid-text">地铁买房</span>
+        </div>
+      </div>
+      
+      <div class="pagination">
+        <div class="dot"></div>
+        <div class="dot inactive"></div>
+      </div>
+
+      <div class="notice-bar">
+        <svg class="notice-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <span class="notice-text">欢迎乘坐成都地铁</span>
+        <svg class="notice-arrow" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+      </div>
+    </div>
+
+    <!-- Location Settings -->
+    <div class="location-card">
+      <div class="loc-item">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        设置家的位置
+      </div>
+      <div class="loc-divider"></div>
+      <div class="loc-item">
+        <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+        设置公司位置
+      </div>
+    </div>
+
+    <!-- Banners -->
+    <div class="banners-container">
+      <div class="banner banner-green">
+        <div class="banner-subtitle">成都地铁</div>
+        <div class="banner-title">轨道线网</div>
+        <div class="banner-eng">Chengdu Metro Rail Network</div>
+      </div>
+      <div class="banner banner-red">
+        <div class="banner-subtitle">成都地铁</div>
+        <div class="banner-title">服务承诺</div>
+        <div class="banner-eng">Performance Pledge</div>
+      </div>
+    </div>
+
+    <!-- News Section -->
+    <div class="news-section">
+      <div class="section-title">地铁资讯</div>
+      <div class="news-card">
+        <!-- Complex image placeholder with embedded description -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <div class="tab-bar">
+    <div class="tab-item active">
+      <svg class="tab-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>首页</span>
+    </div>
+    <div class="tab-item">
+      <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span>出行</span>
+    </div>
+    
+    <!-- Center Floating Button -->
+    <div class="tab-center-wrapper">
+      <div class="center-button-bg">
+        <div class="center-button">
+          <svg viewBox="0 0 24 24"><path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h-2v2h2v-2zm-2 2h-2v2h2v-2zm2 2h-2v2h2v-2zm-4 0h-2v2h2v-2zm0-4h-2v2h2v-2zm-2-2h-2v2h2v-2z"/></svg>
+        </div>
+      </div>
+      <span class="center-text">乘车</span>
+    </div>
+
+    <div class="tab-item">
+      <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.53 14.5l-2.05-6.16 6.16 2.05-4.11 4.11zM11 11l2.5-2.5L13 13l-2-2z"/></svg>
+      <span>发现</span>
+    </div>
+    <div class="tab-item">
+      <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span>我的</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

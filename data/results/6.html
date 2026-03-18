@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <style>
+        :root {
+            --alipay-blue: #1677FF;
+            --bg-gray: #F5F5F5;
+            --text-main: #333333;
+            --text-secondary: #999999;
+            --white: #FFFFFF;
+            --red-packet: #FF4D4F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background-color: var(--bg-gray);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 44px;
+            background: var(--alipay-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(to bottom, var(--alipay-blue), #4da1ff);
+            padding: 10px 12px 20px;
+            color: white;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .location {
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+        }
+        .weather { font-size: 10px; font-weight: normal; opacity: 0.8; }
+
+        .search-bar {
+            flex: 1;
+            background: white;
+            height: 34px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            color: #999;
+        }
+        .search-bar span { flex: 1; color: #333; font-size: 14px; margin-left: 5px; }
+        .search-btn { color: var(--alipay-blue); border-left: 1px solid #eee; padding-left: 10px; font-size: 14px; }
+
+        .plus-icon { font-size: 24px; margin-left: 5px; }
+
+        /* Main Actions */
+        .main-actions {
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 10px;
+        }
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            position: relative;
+        }
+        .action-icon { width: 32px; height: 32px; border: 2px solid white; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+        .badge-tag {
+            position: absolute;
+            top: -10px;
+            right: -15px;
+            background: #FF4D4F;
+            color: white;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            border: 1px solid white;
+        }
+
+        /* Scrollable Content */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 60px;
+            scrollbar-width: none;
+        }
+        .content::-webkit-scrollbar { display: none; }
+
+        /* Banner */
+        .banner-container {
+            margin: -10px 12px 12px;
+            background: linear-gradient(135deg, #e1f2ff 0%, #ffffff 100%);
+            border-radius: 12px;
+            height: 140px;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+        .banner-text { z-index: 2; }
+        .banner-title { color: var(--alipay-blue); font-weight: bold; font-size: 18px; }
+        .banner-sub { font-size: 12px; color: #666; margin-top: 4px; }
+        .promo-card {
+            width: 100px;
+            height: 100px;
+            background: #fff0f0;
+            border: 2px solid #ffcccc;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .promo-val { color: #ff4d4f; font-size: 24px; font-weight: bold; }
+        .go-btn {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: white;
+            padding: 4px 20px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Service Grid */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px 0;
+            padding: 15px 10px;
+            background: white;
+        }
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #333;
+        }
+        .service-icon { width: 28px; height: 28px; border-radius: 50%; }
+
+        /* Common Section */
+        .section-card {
+            background: white;
+            margin: 10px 12px;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .section-title { font-size: 14px; font-weight: bold; color: #333; }
+        .section-more { font-size: 12px; color: #999; }
+
+        .common-list {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            scrollbar-width: none;
+        }
+        .common-item {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 60px;
+            font-size: 11px;
+            text-align: center;
+        }
+        .common-icon { width: 32px; height: 32px; border-radius: 8px; margin-bottom: 5px; }
+
+        /* Messages */
+        .msg-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .msg-icon { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
+        .msg-content { flex: 1; }
+        .msg-title { font-size: 13px; font-weight: bold; display: flex; justify-content: space-between; }
+        .msg-desc { font-size: 12px; color: #666; margin-top: 2px; }
+        .msg-time { font-size: 11px; color: #ccc; }
+
+        /* Campus Card */
+        .campus-card {
+            background: linear-gradient(to right, #eef7ff, #ffffff);
+            border-radius: 12px;
+            margin: 10px 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e0eefc;
+        }
+        .campus-logo { width: 40px; height: 40px; background: #d0e4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+        /* Tab Bar */
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 56px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 5px;
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: #666;
+            position: relative;
+        }
+        .tab-item.active { color: var(--alipay-blue); }
+        .tab-icon { font-size: 20px; margin-bottom: 2px; }
+        .tab-badge {
+            position: absolute;
+            top: -2px;
+            right: -5px;
+            background: #FF4D4F;
+            color: white;
+            font-size: 9px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .active-circle {
+            width: 36px;
+            height: 36px;
+            background: var(--alipay-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-top: -15px;
+            box-shadow: 0 4px 8px rgba(22,119,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="status-bar">
+            <span>20:55 ◁</span>
+            <div style="display:flex; gap:5px; align-items:center;">
+                <span>📶</span><span>📶</span><span>85%🔋</span>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="header-top">
+                <div class="location">
+                    <span>成都 ⌵</span>
+                    <span class="weather">阴 11°C</span>
+                </div>
+                <div class="search-bar">
+                    🔍 <span>股票</span>
+                    <div class="search-btn">搜索</div>
+                </div>
+                <div class="plus-icon">⊕</div>
+            </div>
+            <div class="main-actions">
+                <div class="action-item">
+                    <div class="action-icon">[ ]</div>
+                    <span>扫一扫</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">￥</div>
+                    <span>收付款</span>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">✈</div>
+                    <span>出行</span>
+                    <div class="badge-tag">去哪玩</div>
+                </div>
+                <div class="action-item">
+                    <div class="action-icon">🗂</div>
+                    <span>卡包</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="banner-container">
+                <div class="banner-text">
+                    <div style="font-size:12px; color:#1677FF;">疯狂碰友节</div>
+                    <div class="banner-title">支付红包</div>
+                </div>
+                <div class="promo-card">
+                    <span style="font-size:10px; color:#ff4d4f;">金额最高</span>
+                    <span class="promo-val">5<small style="font-size:12px;">元</small></span>
+                </div>
+                <div class="banner-text" style="text-align:right;">
+                    <div style="font-size:12px; color:#1677FF;">全民领红包</div>
+                    <div class="banner-title">过期提醒</div>
+                </div>
+                <div class="go-btn">立即去</div>
+            </div>
+
+            <div class="service-grid">
+                <div class="service-item"><div class="service-icon" style="background:#FF9500;"></div>支付宝荷包</div>
+                <div class="service-item"><div class="service-icon" style="background:#FF5E00;"></div>余额宝</div>
+                <div class="service-item"><div class="service-icon" style="background:#4CD964;"></div>蚂蚁森林</div>
+                <div class="service-item"><div class="service-icon" style="background:#FFCC00;"></div>蚂蚁庄园</div>
+                <div class="service-item"><div class="service-icon" style="background:#FF3B30;"></div>手机营业厅</div>
+                <div class="service-item"><div class="service-icon" style="background:#FF9500;"></div>闪购极速版</div>
+                <div class="service-item"><div class="service-icon" style="background:#4CD964;"></div>芭芭农场</div>
+                <div class="service-item"><div class="service-icon" style="background:#FF5E00;"></div>青春特权</div>
+                <div class="service-item"><div class="service-icon" style="background:#8E8E93;"></div>更多</div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-title" style="background:#1677FF; color:white; padding:2px 6px; border-radius:4px; font-size:10px;">常用</div>
+                    <div class="section-more">全部 〉</div>
+                </div>
+                <div class="common-list">
+                    <div class="common-item"><div class="common-icon" style="background:#FF5E00;"></div>淘宝闪购</div>
+                    <div class="common-item"><div class="common-icon" style="background:#1677FF;"></div>支付宝校...</div>
+                    <div class="common-item"><div class="common-icon" style="background:#FF3B30;"></div>海底捞火锅</div>
+                    <div class="common-item"><div class="common-icon" style="background:#5856D6;"></div>U 净</div>
+                    <div class="common-item"><div class="common-icon" style="background:#007AFF;"></div>哈啰出行</div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-title">最近消息</div>
+                    <div class="section-more">5条新消息 <span style="color:red;">●</span> 〉</div>
+                </div>
+                <div class="msg-item">
+                    <div class="msg-icon" style="background:#4CD964;"></div>
+                    <div class="msg-content">
+                        <div class="msg-title">蚂蚁森林 <span class="msg-time">48分钟前</span></div>
+                        <div class="msg-desc">你有即将过期的绿色能量，今天有森林奖励...</div>
+                    </div>
+                </div>
+                <div class="msg-item">
+                    <div class="msg-icon" style="background:#FF9500;"></div>
+                    <div class="msg-content">
+                        <div class="msg-title">支付宝小荷包 <span class="msg-time">3小时前</span></div>
+                        <div class="msg-desc">昨日收益：+0.05</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="campus-card">
+                <div class="campus-logo">🎓</div>
+                <div style="flex:1;">
+                    <div style="font-weight:bold; font-size:16px;">电子科技大学</div>
+                    <div style="display:flex; gap:10px; margin-top:8px; font-size:12px;">
+                        <span style="background:white; padding:4px 8px; border-radius:4px;">校园课程表</span>
+                        <span style="background:white; padding:4px 8px; border-radius:4px;">校园社区</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-bar">
+            <div class="tab-item active">
+                <div class="active-circle">↓</div>
+                <span>推荐</span>
+            </div>
+            <div class="tab-item">
+                <div class="tab-icon">￥</div>
+                <span>理财</span>
+            </div>
+            <div class="tab-item">
+                <div class="tab-icon">💬</div>
+                <span>消息</span>
+                <div class="tab-badge">6</div>
+            </div>
+            <div class="tab-item">
+                <div class="tab-icon">👤</div>
+                <span>我的</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>"
+}

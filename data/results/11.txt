@@ -1,0 +1,13 @@
+The screenshot depicts a mobile application interface, likely a social media or content discovery platform (similar to Xiaohongshu/Red). 
+
+1. **Overall Structure**: The page follows a standard mobile layout with a fixed top header, a scrollable content area, and a fixed bottom navigation bar. It uses a dark theme background.
+2. **Header**: 
+   - Top row: A search icon on the left, centered tabs ('关注', '发现', '成都'), and another search icon on the right. '发现' is the active tab, indicated by a red underline.
+   - Bottom row: A horizontal scrollable category list ('推荐', '视频', '直播', '短剧', '穿搭', '美食', '动漫'). '推荐' is the active category.
+3. **Content Area**: A two-column masonry-style grid of cards. 
+   - Card 1 (Top Left): Displays a 'Paper Decision' document with text like 'Rating: 2' and 'Reject'. Below the image is a title '315曝光AI投毒了...' and a user footer with an avatar, name '可信小卡', and '71' likes.
+   - Card 2 (Top Right): Displays a photo of a receipt. Below is the title '你看我这样操作符合你的意思吗？' and a user footer '久七一只蛋儿' with '925' likes.
+   - Card 3 (Bottom Left): Displays a photo of a calico cat. Below is the title '谁家的天仙走丢了...'.
+   - Card 4 (Bottom Right): Displays a white background with large bold text '杀戮尖塔2 这么火 是好玩在哪里' and a cartoon pig illustration.
+4. **Bottom Navigation**: Five tabs: '首页' (active/white), '市集', a prominent red '+' button in the center, '消息', and '我'.
+5. **Color Palette**: Background is deep black (#000000), primary accent is red (#ff2442), text is white (#ffffff) and secondary text is grey (#999999).

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>12306 Mockup</title>
+    <style>
+        :root {
+            --primary-blue: #4A89F3;
+            --bg-gray: #F5F6F7;
+            --text-main: #333333;
+            --text-secondary: #999999;
+            --accent-orange: #FF6600;
+            --accent-red: #FF4D4F;
+            --white: #FFFFFF;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100%;
+            max-height: 932px;
+            background-color: var(--bg-gray);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 44px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+        }
+
+        .dynamic-island {
+            width: 120px;
+            height: 35px;
+            background: #000;
+            border-radius: 20px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+
+        /* Header Section */
+        .header-bg {
+            background: linear-gradient(to bottom, #8B7355, #D2B48C);
+            height: 220px;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            padding: 50px 15px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location {
+            color: white;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar {
+            flex: 1;
+            height: 34px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 12px;
+            color: white;
+        }
+
+        /* Scrollable Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            z-index: 2;
+            padding-bottom: 120px;
+            scrollbar-width: none;
+        }
+        .main-content::-webkit-scrollbar { display: none; }
+
+        .banner {
+            padding: 10px 15px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .banner-title {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .banner-sub {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .banner-promo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .promo-tag {
+            background: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .promo-circle {
+            background: var(--accent-orange);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Booking Card */
+        .booking-card {
+            background: white;
+            margin: 0 12px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            height: 50px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .tab {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            width: 30px;
+            height: 3px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        .route-section {
+            padding: 25px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .city {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .swap-icon {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+        }
+
+        .date-section {
+            padding: 0 20px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .date-text {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .date-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-left: 8px;
+            font-weight: normal;
+        }
+
+        .student-check {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .search-btn-container {
+            padding: 15px 20px;
+        }
+
+        .search-btn {
+            background: var(--primary-blue);
+            color: white;
+            height: 50px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(74, 137, 243, 0.3);
+        }
+
+        .history {
+            padding: 0 20px 15px;
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        /* Grid Menu */
+        .grid-menu {
+            background: white;
+            margin: 12px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 15px 5px;
+            row-gap: 15px;
+        }
+
+        .grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .grid-icon {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .grid-label {
+            font-size: 11px;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: 5px;
+            background: var(--accent-orange);
+            color: white;
+            font-size: 8px;
+            padding: 1px 4px;
+            border-radius: 4px;
+            transform: scale(0.9);
+        }
+
+        .badge.red { background: var(--accent-red); }
+
+        /* News Section */
+        .news-card {
+            background: white;
+            margin: 0 12px 12px;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .news-tag {
+            font-weight: bold;
+            font-size: 16px;
+            line-height: 1.2;
+            border-right: 1px solid #eee;
+            padding-right: 12px;
+        }
+
+        .news-content {
+            flex: 1;
+        }
+
+        .news-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .news-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Announcement Bar */
+        .announcement {
+            background: #FFF5F0;
+            color: var(--accent-orange);
+            padding: 8px 15px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: absolute;
+            bottom: 60px;
+            width: 100%;
+            z-index: 5;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background: white;
+            display: flex;
+            border-top: 1px solid #eee;
+            padding-bottom: 15px;
+            z-index: 10;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        /* SVG Icons */
+        .icon-svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="time">20:58 <span style="font-size: 12px; margin-left: 4px;">✈️</span></div>
+            <div class="dynamic-island"></div>
+            <div class="status-icons">
+                <span style="margin-right: 5px;">📶</span>
+                <span style="margin-right: 5px;">📶</span>
+                <span style="color: #4cd964;">85%🔋</span>
+            </div>
+        </div>
+
+        <div class="header-bg"></div>
+
+        <!-- Header -->
+        <div class="header-content">
+            <div class="location">成都 <span style="font-size: 10px; margin-left: 2px;">▼</span></div>
+            <div class="search-bar">
+                <span style="margin-right: 8px; opacity: 0.7;">🔍</span>
+                <span>| 宠物托运</span>
+            </div>
+            <div class="header-icons">
+                <span>⇄</span>
+                <span>[ ]</span>
+                <span>💬</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="banner">
+                <div class="banner-sub">活动日期：2026年3月9日-2026年4月6日</div>
+                <div class="banner-title">春季踏青 酒店有礼</div>
+                <div class="banner-promo">
+                    <div class="promo-tag">精选出游酒店 <span style="color: var(--accent-orange); font-weight: bold;">85</span> 折起</div>
+                    <div style="font-size: 10px; color: #d35400; background: #fbeee0; padding: 2px 5px; border-radius: 4px;">预计再减<br>最高50元</div>
+                </div>
+            </div>
+
+            <!-- Booking Card -->
+            <div class="booking-card">
+                <div class="tabs">
+                    <div class="tab active">火车票</div>
+                    <div class="tab">✈️ 飞机票</div>
+                    <div class="tab">🚌 汽车票</div>
+                </div>
+                <div class="route-section">
+                    <div class="city">巴中</div>
+                    <div class="swap-icon">🔄</div>
+                    <div class="city">成都东</div>
+                </div>
+                <div class="date-section">
+                    <div class="date-text">3月16日 <span class="date-sub">今天</span></div>
+                    <div class="student-check">
+                        <div style="width: 14px; height: 14px; border: 1px solid #ccc; margin-right: 5px; border-radius: 2px;"></div>
+                        学生票
+                    </div>
+                </div>
+                <div class="search-btn-container">
+                    <div class="search-btn">查询车票</div>
+                </div>
+                <div class="history">
+                    <span>巴中--成都东</span>
+                    <span>成都东--巴中</span>
+                    <span>犀浦--成都东</span>
+                    <span style="margin-left: auto;">清除历史</span>
+                </div>
+            </div>
+
+            <!-- Grid Menu -->
+            <div class="grid-menu">
+                <div class="grid-item"><div class="grid-icon">📅</div><div class="grid-label">车站大屏</div></div>
+                <div class="grid-item"><div class="grid-icon">🎫</div><div class="grid-label">计次·定期票</div></div>
+                <div class="grid-item"><div class="grid-icon">💳</div><div class="grid-label">铁路e卡通</div></div>
+                <div class="grid-item"><div class="grid-icon">🕒</div><div class="grid-label">时刻表</div></div>
+                <div class="grid-item"><div class="grid-icon">💟</div><div class="grid-label">温馨服务</div></div>
+                
+                <div class="grid-item"><div class="grid-icon">🚄</div><div class="grid-label">空铁联运</div></div>
+                <div class="grid-item"><div class="grid-icon">💙</div><div class="grid-label">敬老版</div></div>
+                <div class="grid-item"><div class="grid-icon">🏨</div><div class="grid-label">酒店住宿</div><span class="badge">直降</span></div>
+                <div class="grid-item"><div class="grid-icon">🚗</div><div class="grid-label">租车·约车</div><span class="badge">优惠</span></div>
+                <div class="grid-item"><div class="grid-icon">🏔️</div><div class="grid-label">铁路旅游</div><span class="badge red">专列</span></div>
+                
+                <div class="grid-item"><div class="grid-icon">🍴</div><div class="grid-label">餐饮·特产</div></div>
+                <div class="grid-item"><div class="grid-icon">🚢</div><div class="grid-label">汽车·船票</div></div>
+                <div class="grid-item"><div class="grid-icon">🛍️</div><div class="grid-label">铁路商城</div></div>
+                <div class="grid-item"><div class="grid-icon">🧾</div><div class="grid-label">电子发票</div><span class="badge">上新</span></div>
+                <div class="grid-item"><div class="grid-icon">🛡️</div><div class="grid-label">出行保险</div></div>
+            </div>
+
+            <!-- News -->
+            <div class="news-card">
+                <div class="news-tag">热门<br>资讯</div>
+                <div class="news-content">
+                    <div class="news-title">铁路推出“轻装行”服务</div>
+                    <div class="news-desc">下单即可体验一站式行李搬运服务</div>
+                </div>
+                <div style="color: #ccc;">〉</div>
+            </div>
+        </div>
+
+        <!-- Announcement -->
+        <div class="announcement">
+            <span>📢</span>
+            <div style="flex: 1;">公告：2026届毕业生可领取乘车优惠福利啦！</div>
+            <span style="font-size: 16px; opacity: 0.5;">×</span>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <div>首页</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">🧳</div>
+                <div>出行服务</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">📋</div>
+                <div>订单</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">💎</div>
+                <div>铁路会员</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">👤</div>
+                <div>我的</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

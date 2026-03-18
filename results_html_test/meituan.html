@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>美团首页 1:1 像素级复现</title>
+    <style>
+        :root {
+            --mt-yellow: #FFD000;
+            --mt-red: #FF3B30;
+            --mt-bg: #F5F5F5;
+            --text-main: #333333;
+            --text-sub: #999999;
+            --card-radius: 12px;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+        }
+
+        /* 浏览器背景 */
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 手机仿真外壳 */
+        .phone-shell {
+            width: 375px;
+            height: 812px;
+            background-color: var(--mt-bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-radius: 40px;
+            border: 8px solid #333;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        /* --- 固定顶部 Header --- */
+        .fixed-header {
+            background: linear-gradient(180deg, #FF4B5C 0%, #FF334B 100%);
+            padding: 45px 15px 15px;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .location-row {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: white;
+            height: 36px;
+            border-radius: 18px;
+            padding: 2px 4px 2px 12px;
+        }
+
+        .search-placeholder { flex: 1; font-size: 13px; color: #999; }
+        
+        .search-tag { 
+            background: #FFF5F5; 
+            color: #FF6666; 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            font-size: 10px; 
+            margin-right: 8px; 
+        }
+
+        .search-btn { 
+            background: var(--mt-red); 
+            color: white; 
+            padding: 6px 14px; 
+            border-radius: 15px; 
+            font-size: 13px; 
+            font-weight: bold; 
+            cursor: pointer;
+        }
+
+        /* --- 可滚动主体 --- */
+        .scroll-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 12px 100px;
+            scrollbar-width: none;
+        }
+        .scroll-body::-webkit-scrollbar { display: none; }
+
+        /* 顶部横向 Banner 组 */
+        .hero-section {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .hero-card {
+            flex: 1;
+            height: 90px;
+            border-radius: var(--card-radius);
+            background: white;
+            border: 1px solid #FFE0E0;
+        }
+        .hero-card.main { 
+            flex: 2; 
+            background: linear-gradient(135deg, #FFF0F0 0%, #FFE5E5 100%); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #FF3B30;
+            font-weight: bold;
+        }
+
+        /* 3x5 金刚区图标网格 */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px 0;
+            background: white;
+            padding: 15px 5px;
+            border-radius: var(--card-radius);
+            margin-bottom: 12px;
+        }
+        .grid-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--text-main); }
+        .grid-icon { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 12px; 
+            margin-bottom: 6px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* 瀑布流卡片 */
+        .content-row {
+            display: flex;
+            gap: 10px;
+        }
+        .content-column { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+        
+        .card-feed {
+            background: white;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .card-img { width: 100%; height: 140px; background: #eee; position: relative; }
+        .card-info { padding: 8px; }
+        .card-title { font-size: 13px; font-weight: bold; margin-bottom: 6px; line-height: 1.4; height: 36px; overflow: hidden; }
+        .price-row { display: flex; align-items: baseline; gap: 4px; }
+        .price-new { color: var(--mt-red); font-weight: bold; font-size: 16px; }
+        .price-old { color: #ccc; font-size: 11px; text-decoration: line-through; }
+
+        /* --- 固定底部 TabBar --- */
+        .fixed-footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 65px;
+            background: rgba(255, 255, 255, 0.98);
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 15px;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #666;
+            position: relative;
+            padding-top: 8px;
+        }
+        .tab-item.active { color: #000; font-weight: bold; }
+        
+        /* 美团特色首页 Logo */
+        .tab-logo-box {
+            width: 38px;
+            height: 38px;
+            background: var(--mt-yellow);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 12px;
+            position: absolute;
+            top: -15px;
+            border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-icon-placeholder { width: 24px; height: 24px; background: #f0f0f0; border-radius: 6px; margin-bottom: 2px; }
+        
+        .badge {
+            position: absolute;
+            top: 4px;
+            right: -2px;
+            background: var(--mt-red);
+            color: white;
+            font-size: 9px;
+            padding: 1px 5px;
+            border-radius: 10px;
+            border: 1.5px solid white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-shell">
+    <header class="fixed-header">
+        <div class="location-row">
+            <span style="font-size: 18px; margin-right: 5px;">📍</span>
+            电子科技大学(清水河校区) ›
+        </div>
+        <div class="search-container">
+            <div class="search-placeholder">瑞幸咖啡招牌10选1</div>
+            <span class="search-tag">限时抢</span>
+            <div class="search-btn">搜索</div>
+        </div>
+    </header>
+
+    <main class="scroll-body">
+        <div class="hero-section">
+            <div class="hero-card" style="background: #e3f2fd;"></div>
+            <div class="hero-card main">抢权益无限次 ›</div>
+            <div class="hero-card" style="background: #fff3e0;"></div>
+        </div>
+
+        <nav class="icon-grid">
+            <div class="grid-item"><div class="grid-icon" style="background:#FFF9C4">🐶</div>外卖</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#FFE0B2">🏘️</div>团购</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#E3F2FD">🏨</div>酒店民宿</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#FFF9C4">⚡</div>闪购</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#FFEB3B">💊</div>看病买药</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#FFCCBC">🍲</div>美食</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#F3E5F5">🎮</div>休闲娱乐</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#FFF9C4">🍱</div>拼好饭</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#E8F5E9">🏃</div>跑腿</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#FCE4EC">🍿</div>电影演出</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#E3F2FD">🚄</div>机票火车票</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#F1F8E9">🍎</div>蔬菜水果</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#EFEBE9">💆</div>按摩足疗</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#FFF3E0">💰</div>团团赚</div>
+            <div class="grid-item"><div class="grid-icon" style="background:#F5F5F5">⠿</div>更多服务</div>
+        </nav>
+
+        <div class="content-row">
+            <div class="content-column">
+                <div class="card-feed">
+                    <div class="card-img" style="background:linear-gradient(to bottom, #4A5D23, #2D3A15); display: flex; align-items: center; justify-content: center; color: white;">
+                        <span style="font-size: 20px; font-weight: bold;">单人自助</span>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">寻山巡... 【无限畅吃】单人云端酸汤自助</div>
+                        <div class="price-row">
+                            <span class="price-new">¥49</span>
+                            <span class="price-old">¥256</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-column">
+                <div class="card-feed">
+                    <div class="card-img" style="background:#fff; display:flex; align-items:center; justify-content:center;">
+                        <div style="width:60px; height:100px; background:#E8F5E9; border-radius:8px; border: 1px solid #eee;"></div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">树夏 羽衣甘蓝牛油果奇亚籽燕麦...</div>
+                        <div class="price-row">
+                            <span class="price-new">¥19.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="fixed-footer">
+        <div class="tab-item active">
+            <div class="tab-logo-box">美团</div>
+            <span style="margin-top: 15px;">首页</span>
+        </div>
+        <div class="tab-item">
+            <div class="tab-icon-placeholder"></div>
+            <span>视频</span>
+            <span class="badge">3</span>
+        </div>
+        <div class="tab-item">
+            <div class="tab-icon-placeholder"></div>
+            <span>消息</span>
+            <span class="badge">2</span>
+        </div>
+        <div class="tab-item">
+            <div class="tab-icon-placeholder"></div>
+            <span>购物车</span>
+        </div>
+        <div class="tab-item">
+            <div class="tab-icon-placeholder"></div>
+            <span>我的</span>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>

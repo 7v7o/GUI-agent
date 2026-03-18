@@ -1,0 +1,12 @@
+The screenshot represents the main interface of the Cainiao (菜鸟) mobile app, a Chinese logistics and package management platform. 
+
+1. **Overall Structure**: The page follows a standard mobile app layout with a status bar at the top (showing 20:58, dynamic island, and 85% battery), followed by a header with 'Package Management' and 'Go Send' tabs. Below the header is a search bar and a grid of shortcut icons. The middle section contains a carousel banner and a package tracking area with filter tabs. The bottom consists of a scrollable feed and a fixed navigation bar.
+2. **Color System**: The background uses a soft light blue gradient at the top transition into a light gray (#F6F7F9) for the main body. Primary brand blue (#2E8CFF) is used for buttons and active states. Contrast is provided by dark text (#333), gray secondary text (#999), and vibrant icon colors (blue, orange, red, yellow).
+3. **Key Components**:
+    - **Header**: Contains '包裹管理' (active) and '去寄件', with 'Scan' and 'Outbound Code' icons.
+    - **Search Bar**: A rounded white input area with a 'Add Package' (添加包裹) blue button.
+    - **Grid Menu**: Five icons for main functions (Take, Send, Guojiang, Market, Ask).
+    - **Status Tabs**: Horizontally scrollable chips (All, Pending, In Transit, etc.).
+    - **Package Cards**: List items showing logistics status (JDL Express and Yunda Express) with timestamps and status descriptions.
+    - **Bottom Nav Bar**: Five tabs (Home, Discover, Coupons, Messages, Me) with notification badges ('hot', '99+').
+4. **Text Content**: Time is '20:58', battery is '85%', specific text like '手机尾号 0652 的包裹' and '03-03 19:02 签收' are precisely captured.

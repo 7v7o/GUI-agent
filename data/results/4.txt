@@ -1,0 +1,8 @@
+The screenshot displays a mobile application interface, likely for a railway booking service (12306). 
+
+1. **Overall Structure**: The page follows a vertical layout with a fixed status bar and header at the top, a scrollable main content area, and a fixed bottom navigation bar. The background features a warm-toned, blurred image at the top that fades into a light gray background.
+2. **Header & Banner**: The top section includes a location selector ('成都'), a search bar ('宠物托运'), and utility icons. Below this is a promotional banner for 'Spring Outing Hotel Gifts' with specific dates and discount information.
+3. **Main Booking Card**: A prominent white card with rounded corners contains tabs for 'Train Tickets', 'Flights', and 'Bus Tickets'. It features a route selector ('巴中' to '成都东') with a swap icon, a date picker ('March 16 Today'), a 'Student Ticket' checkbox, and a large blue 'Search Tickets' button. Recent search history is listed at the bottom of the card.
+4. **Grid Menu**: Below the booking card is a 5x3 grid of service icons including 'Station Screen', 'Periodical Tickets', 'Hotel Accommodation', etc. Some icons feature small red or orange badges like 'Price Drop' or 'New'.
+5. **News & Announcements**: A 'Hot News' section highlights a 'Light Travel' service. A thin orange announcement bar near the bottom informs users about graduate student discounts.
+6. **Bottom Navigation**: A fixed bar with five tabs: 'Home', 'Travel Services', 'Orders', 'Railway Member', and 'Mine'. The 'Home' tab is active and highlighted in blue.

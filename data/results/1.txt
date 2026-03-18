@@ -1,0 +1,12 @@
+The screenshot displays a mobile food delivery application interface. The layout consists of a fixed header, a scrollable main content area, and a fixed bottom navigation bar. 
+
+1. **Header**: Features a status bar at the top (time 20:56, dynamic island, signal, wifi, battery 85%). Below is a location selector ('电子科技大学清水河校区西门') and a search bar with a blue border and a blue '搜索' (Search) button. The background is a light blue/green gradient simulating a sky/landscape.
+2. **Main Content (Scrollable)**:
+   - **Grid Menu**: Two rows of five icons representing categories (e.g., Food, Supermarket, Medicine, Fruit, Flowers), with pagination dots below.
+   - **Explosive Deals (爆品团)**: A section highlighting discounted items with images, titles, 'free delivery' tags, and prices (¥6.5, ¥8.5).
+   - **Filter Bar**: A horizontally scrollable row of filter buttons (e.g., '配送入校', '学生特价').
+   - **Restaurant List**: Vertical list of restaurant cards. Each card contains an image, title, rating (4.8), sales volume, delivery time/distance, pricing details, and specific promotional tags. A pink promotional banner ('好吃又省心') is inserted between cards.
+3. **Bottom TabBar**: Five navigation items ('闪购' highlighted in an orange circle, '天天红包', '消息' with a red dot, '购物车', '我的').
+4. **Floating Action Button**: A '抽盲盒' (Blind Box) button positioned on the bottom right, above the tab bar.
+
+The color scheme relies on a light gray background (#f5f5f5) for the body, white for cards, primary blue (#00a5ff) for search, and primary orange/red (#ff4a26) for prices, highlights, and the main brand color.

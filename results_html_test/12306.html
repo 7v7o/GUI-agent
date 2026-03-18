@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Travel App UI Replica</title>
+<style>
+:root {
+  --primary-blue: #4B85FB;
+  --bg-color: #F4F5F7;
+  --text-main: #333333;
+  --text-sub: #999999;
+  --text-light: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --border-radius: 12px;
+  --danger-red: #FF4A4A;
+  --warning-orange: #FF7B33;
+  --safe-area-bottom: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #2C2C2C;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1170 / 2532;
+  background-color: var(--bg-color);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Background & Promo */
+.immersive-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 280px;
+  background: linear-gradient(180deg, #A89F93 0%, #D8DFE6 50%, var(--bg-color) 100%);
+  z-index: 0;
+}
+
+.promo-content {
+  position: absolute;
+  top: 95px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1;
+}
+.promo-date {
+  font-size: 11px;
+  color: #7A8B99;
+  margin-bottom: 6px;
+}
+.promo-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #214357;
+  letter-spacing: 2px;
+  font-family: 'Times New Roman', serif;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+}
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.8);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #4A657A;
+  backdrop-filter: blur(4px);
+}
+.promo-badge .highlight {
+  background: linear-gradient(90deg, #FF8E4D, #FF6100);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin: 0 4px;
+  font-size: 14px;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 100%;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  gap: 12px;
+}
+.city-selector {
+  color: white;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.search-bar {
+  flex: 1;
+  height: 32px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: white;
+  font-size: 13px;
+}
+.search-bar svg {
+  margin-right: 6px;
+  opacity: 0.8;
+}
+.nav-icons {
+  display: flex;
+  gap: 12px;
+  color: white;
+}
+
+/* Scrollable Content */
+.main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  z-index: 2;
+  padding: 190px 12px 120px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.main-scroll::-webkit-scrollbar { display: none; }
+
+/* Booking Card */
+.booking-wrapper {
+  position: relative;
+}
+.tabs {
+  display: flex;
+  height: 46px;
+}
+.tab {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  color: var(--text-main);
+  position: relative;
+}
+.tab.active {
+  background: var(--card-bg);
+  border-radius: 16px 16px 0 0;
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  width: 24px;
+  height: 3px;
+  background: var(--primary-blue);
+  border-radius: 2px;
+}
+.tab.inactive {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+}
+.tab.inactive:nth-child(2) {
+  border-radius: 0 0 0 16px;
+}
+.tab.inactive:nth-child(3) {
+  border-radius: 0 16px 0 0;
+}
+
+.booking-card {
+  background: var(--card-bg);
+  border-radius: 0 16px 16px 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.station-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #F0F0F0;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+.station-name {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--text-main);
+}
+.station-swap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #E5E9F2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--primary-blue);
+}
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.date-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.date-day {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text-main);
+}
+.date-relative {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+.student-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+.student-check input {
+  width: 14px;
+  height: 14px;
+}
+.search-btn {
+  background: var(--primary-blue);
+  color: white;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-sub);
+  overflow-x: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+.history-row span.clear {
+  position: absolute;
+  right: 0;
+  background: white;
+  padding-left: 10px;
+  color: #B0B0B0;
+}
+
+/* Grid Menu Card */
+.grid-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 16px 10px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.grid-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--primary-blue);
+}
+.grid-text {
+  font-size: 11px;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.badge-tag {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  font-size: 9px;
+  color: white;
+  padding: 1px 4px;
+  border-radius: 6px 6px 6px 0;
+  transform: scale(0.9);
+}
+.badge-orange { background: #FF7433; }
+.badge-red { background: #FF4F4F; }
+.grid-pagination {
+  width: 100%;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+.grid-dot {
+  width: 12px;
+  height: 3px;
+  background: var(--primary-blue);
+  border-radius: 2px;
+}
+.grid-dot.inactive {
+  width: 12px;
+  background: #E5E5E5;
+  margin-left: 4px;
+}
+
+/* News Card */
+.news-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.news-badge {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+  padding-right: 12px;
+  border-right: 1px solid #EEEEEE;
+}
+.news-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.news-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+.news-sub {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* Bottom Fixed Area */
+.bottom-fixed {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  background: var(--bg-color);
+}
+.announcement {
+  background: #FFF1EB;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #FF5A23;
+}
+.announcement svg {
+  flex-shrink: 0;
+}
+.announcement-close {
+  margin-left: auto;
+  color: #FF9E80;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  background: var(--card-bg);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 calc(8px + var(--safe-area-bottom)) 0;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-sub);
+}
+.nav-item.active {
+  color: var(--primary-blue);
+}
+.nav-icon {
+  width: 24px;
+  height: 24px;
+}
+.nav-text {
+  font-size: 10px;
+}
+
+/* SVG Utilities */
+svg {
+  fill: currentColor;
+}
+</style>
+</head>
+<body>
+
+<div class='app-container'>
+  <div class='immersive-bg'></div>
+  
+  <div class='promo-content'>
+    <div class='promo-date'>活动日期: 2026年3月9日-2026年4月6日</div>
+    <div class='promo-title'>春季踏青酒店有礼</div>
+    <div class='promo-badge'>
+      精选出游酒店 <span class='highlight'>85</span> 折起
+    </div>
+  </div>
+
+  <div class='top-nav'>
+    <div class='city-selector'>
+      成都
+      <svg width='12' height='12' viewBox='0 0 24 24'><path d='M7 10l5 5 5-5z'/></svg>
+    </div>
+    <div class='search-bar'>
+      <svg width='14' height='14' viewBox='0 0 24 24'><path d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/></svg>
+      宠物托运
+    </div>
+    <div class='nav-icons'>
+      <svg width='20' height='20' viewBox='0 0 24 24'><path d='M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z'/></svg>
+      <svg width='20' height='20' viewBox='0 0 24 24'><path d='M3 5v4h2V5h4V3H5c-1.1 0-2 .9-2 2zm2 10H3v4c0 1.1.9 2 2 2h4v-2H5v-4zm14 4h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4zm0-16h-4v2h4v4h2V5c0-1.1-.9-2-2-2z'/></svg>
+      <svg width='20' height='20' viewBox='0 0 24 24'><path d='M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z'/></svg>
+    </div>
+  </div>
+
+  <div class='main-scroll'>
+    
+    <div class='booking-wrapper'>
+      <div class='tabs'>
+        <div class='tab active'>火车票</div>
+        <div class='tab inactive'>
+          飞机票
+          <svg style='position:absolute;left:20px;' width='16' height='16' viewBox='0 0 24 24'><path d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/></svg>
+        </div>
+        <div class='tab inactive'>
+          汽车票
+          <svg style='position:absolute;left:20px;' width='16' height='16' viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='14' rx='2'/><circle cx='7' cy='18' r='2'/><circle cx='17' cy='18' r='2'/></svg>
+        </div>
+      </div>
+      <div class='booking-card'>
+        <div class='station-row'>
+          <div class='station-name'>巴中</div>
+          <div class='station-swap'>
+            <svg width='20' height='20' viewBox='0 0 24 24'><path d='M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z'/></svg>
+          </div>
+          <div class='station-name'>成都东</div>
+        </div>
+        <div class='date-row'>
+          <div class='date-left'>
+            <div class='date-day'>3月16日</div>
+            <div class='date-relative'>今天</div>
+          </div>
+          <div class='student-check'>
+            <input type='checkbox'> 学生票
+          </div>
+        </div>
+        <div class='search-btn'>查询车票</div>
+        <div class='history-row'>
+          <span>巴中--成都东</span>
+          <span>成都东--巴中</span>
+          <span>犀浦--成都东</span>
+          <span class='clear'>清除历史</span>
+        </div>
+      </div>
+    </div>
+
+    <div class='grid-card'>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='16' rx='2'/><path fill='#fff' d='M8 10h8v2H8zm0 4h5v2H8z'/></svg>
+        <span class='grid-text'>车站大屏</span>
+      </div>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z'/></svg>
+        <span class='grid-text'>计次·定期票</span>
+      </div>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M21 4H3c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h18c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H3V6h18v12zm-9-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/></svg>
+        <span class='grid-text'>铁路e卡通</span>
+      </div>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><rect x='4' y='4' width='16' height='16' rx='2'/><circle cx='12' cy='12' r='4' fill='#fff'/></svg>
+        <span class='grid-text'>时刻表</span>
+      </div>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>
+        <span class='grid-text'>温馨服务</span>
+      </div>
+
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M22 16v-2l-8.5-5V3.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5V9L2 14v2l8.5-2.5V19L8 20.5V22l4-1 4 1v-1.5L13.5 19v-5.5L22 16z'/></svg>
+        <span class='grid-text'>空铁联运</span>
+      </div>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>
+        <span class='grid-text'>敬老版</span>
+      </div>
+      <div class='grid-item'>
+        <div class='badge-tag badge-orange'>直降</div>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z'/></svg>
+        <span class='grid-text'>酒店住宿</span>
+      </div>
+      <div class='grid-item'>
+        <div class='badge-tag badge-red'>优惠</div>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z'/></svg>
+        <span class='grid-text'>租车·约车</span>
+      </div>
+      <div class='grid-item'>
+        <div class='badge-tag badge-orange'>专列</div>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z'/></svg>
+        <span class='grid-text'>铁路旅游</span>
+      </div>
+
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.88 3.75 3.99V22h2.5v-9.01C11.34 12.88 13 11.12 13 9V2h-2v7zm5-7v15h2v5h2V2h-4z'/></svg>
+        <span class='grid-text'>餐饮·特产</span>
+      </div>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='14' rx='2'/><circle cx='7' cy='18' r='2'/><circle cx='17' cy='18' r='2'/></svg>
+        <span class='grid-text'>汽车·船票</span>
+      </div>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z'/></svg>
+        <span class='grid-text'>铁路商城</span>
+      </div>
+      <div class='grid-item'>
+        <div class='badge-tag badge-red'>上新</div>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z'/></svg>
+        <span class='grid-text'>电子发票</span>
+      </div>
+      <div class='grid-item'>
+        <svg class='grid-icon' viewBox='0 0 24 24'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z'/></svg>
+        <span class='grid-text'>出行保险</span>
+      </div>
+
+      <div class='grid-pagination'>
+        <div class='grid-dot'></div>
+        <div class='grid-dot inactive'></div>
+      </div>
+    </div>
+
+    <div class='news-card'>
+      <div class='news-badge'>热门<br>资讯</div>
+      <div class='news-content'>
+        <div class='news-title'>铁路推出“轻装行”服务</div>
+        <div class='news-sub'>下单即可体验一站式行李搬运服务</div>
+      </div>
+      <svg width='16' height='16' viewBox='0 0 24 24' color='#CCC'><path d='M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z'/></svg>
+    </div>
+
+  </div>
+
+  <div class='bottom-fixed'>
+    <div class='announcement'>
+      <svg width='16' height='16' viewBox='0 0 24 24'><path d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z'/></svg>
+      <span>公告：2026届毕业生可领取乘车优惠福利啦！</span>
+      <svg class='announcement-close' width='14' height='14' viewBox='0 0 24 24'><path d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/></svg>
+    </div>
+
+    <div class='bottom-nav'>
+      <div class='nav-item active'>
+        <svg class='nav-icon' viewBox='0 0 24 24'><path d='M12 5.69l5 4.5V18h-2v-6H9v6H7v-7.81l5-4.5M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z'/></svg>
+        <span class='nav-text'>首页</span>
+      </div>
+      <div class='nav-item'>
+        <svg class='nav-icon' viewBox='0 0 24 24'><path d='M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z'/></svg>
+        <span class='nav-text'>出行服务</span>
+      </div>
+      <div class='nav-item'>
+        <svg class='nav-icon' viewBox='0 0 24 24'><path d='M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z'/></svg>
+        <span class='nav-text'>订单</span>
+      </div>
+      <div class='nav-item'>
+        <svg class='nav-icon' viewBox='0 0 24 24'><path d='M12.16 3h-.32L9.21 8.25h5.58zm4.3 5.25h5.16L19 3h-2.12zm-8.92 0L5 3H2.88l2.64 5.25zM14.59 9.5H9.41L12 18.95zM9.06 9.5H3.61l7.13 9.45zM20.39 9.5h-5.45l1.68 9.45z'/></svg>
+        <span class='nav-text'>铁路会员</span>
+      </div>
+      <div class='nav-item'>
+        <svg class='nav-icon' viewBox='0 0 24 24'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>
+        <span class='nav-text'>我的</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

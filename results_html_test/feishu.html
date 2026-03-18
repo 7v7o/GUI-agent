@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feishu Clone</title>
+<style>
+  :root {
+    --bg-main: #171717;
+    --bg-header: #1c1c1c;
+    --bg-tab: #171717;
+    --text-primary: #f2f2f2;
+    --text-secondary: #8a8a8c;
+    --text-tertiary: #666666;
+    --border-color: #2a2a2c;
+    --active-blue: #3370ff;
+    --tag-bot-bg: #2b2210;
+    --tag-bot-text: #cda858;
+    --tag-official-bg: #1a2333;
+    --tag-official-text: #618ded;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  #app {
+    height: 100vh;
+    max-height: 100vh;
+    aspect-ratio: 1170 / 2532;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    position: relative;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* --- Status Bar --- */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3cqi 6cqi 1cqi;
+    background-color: var(--bg-header);
+    z-index: 10;
+  }
+  .time-status {
+    font-size: 4cqi;
+    font-weight: 600;
+  }
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32cqi;
+    height: 8.5cqi;
+    background-color: #000;
+    border-radius: 4.25cqi;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2cqi;
+  }
+  .di-icon { width: 4cqi; height: 4cqi; background: linear-gradient(135deg, #f5a623, #f8e71c); border-radius: 1cqi; }
+  .di-wave { display: flex; gap: 0.5cqi; align-items: center; height: 3cqi; }
+  .di-wave div { width: 0.8cqi; background-color: #f5a623; border-radius: 0.4cqi; }
+  .di-wave div:nth-child(1) { height: 100%; }
+  .di-wave div:nth-child(2) { height: 60%; }
+  .di-wave div:nth-child(3) { height: 80%; }
+  .status-icons { display: flex; align-items: center; gap: 1.5cqi; }
+  .icon-signal, .icon-wifi { width: 4cqi; height: 3.5cqi; fill: #fff; }
+  .battery-container { display: flex; align-items: center; }
+  .battery-body {
+    width: 6.5cqi; height: 3cqi; border: 1px solid #fff; border-radius: 1cqi; background-color: #4cd964;
+    display: flex; justify-content: center; align-items: center; color: #000; font-size: 2cqi; font-weight: 800;
+  }
+  .battery-terminal { width: 0.5cqi; height: 1.2cqi; background-color: #fff; border-radius: 0 0.5cqi 0.5cqi 0; }
+
+  /* --- Header --- */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3cqi 4cqi 4cqi;
+    background-color: var(--bg-header);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 3cqi;
+  }
+  .my-avatar {
+    width: 12cqi; height: 12cqi; border-radius: 50%; background: #e65c7a;
+    display: flex; justify-content: center; align-items: center; font-size: 3.5cqi; font-weight: 500;
+  }
+  .header-info { display: flex; flex-direction: column; gap: 0.5cqi; }
+  .header-name { font-size: 5cqi; font-weight: 600; }
+  .header-sub { font-size: 3cqi; color: var(--text-secondary); }
+  .header-actions { display: flex; gap: 4cqi; align-items: center; }
+  .header-icon { width: 6.5cqi; height: 6.5cqi; stroke: #fff; stroke-width: 1.5; fill: none; }
+
+  /* --- Main List --- */
+  .list-container {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 2cqi;
+  }
+  .list-container::-webkit-scrollbar { display: none; }
+  
+  .list-item {
+    display: flex;
+    align-items: center;
+    padding: 3.5cqi 4cqi;
+    gap: 3.5cqi;
+  }
+  .list-item:active { background-color: rgba(255,255,255,0.05); }
+
+  /* Avatars */
+  .avatar-container {
+    width: 13cqi; height: 13cqi; border-radius: 50%; flex-shrink: 0;
+    display: flex; justify-content: center; align-items: center; overflow: hidden;
+  }
+  .avatar-light { background: #dce0e5; }
+  .avatar-shield { background: #3370ff; }
+  .avatar-doc { background: #3370ff; }
+  .avatar-contact { background: #4e61d8; }
+  .avatar-bot { background: #3370ff; }
+  .avatar-purple { background: #8e58db; }
+  .avatar-orange { background: #f2801d; }
+  .avatar-teal { background: #1f363d; color: #40c4a4; font-size: 5cqi; font-weight: bold; }
+  
+  .inner-icon { width: 6.5cqi; height: 6.5cqi; fill: #fff; }
+  .inner-face { width: 100%; height: 100%; object-fit: cover; background: linear-gradient(180deg, #e5e5e5, #b3b3b3); border-radius: 50%;}
+
+  /* Item Content */
+  .item-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5cqi;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 3.5cqi;
+    margin-bottom: -3.5cqi; /* offset padding to align border */
+  }
+  .list-item:last-child .item-content { border-bottom: none; }
+  
+  .item-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .title-group {
+    display: flex;
+    align-items: center;
+    gap: 2cqi;
+    min-width: 0;
+    flex: 1;
+  }
+  .item-title {
+    font-size: 4.2cqi;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tag {
+    font-size: 2.6cqi;
+    padding: 0.2cqi 1cqi;
+    border-radius: 0.8cqi;
+    white-space: nowrap;
+  }
+  .tag.bot { background: var(--tag-bot-bg); color: var(--tag-bot-text); }
+  .tag.official { background: var(--tag-official-bg); color: var(--tag-official-text); }
+  
+  .item-time {
+    font-size: 3.2cqi;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+    margin-left: 2cqi;
+  }
+  .item-sub {
+    font-size: 3.5cqi;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* --- Bottom Tab Bar --- */
+  .tab-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--bg-tab);
+    padding: 2cqi 0 6cqi;
+    border-top: 1px solid var(--border-color);
+    position: relative;
+    z-index: 20;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1cqi;
+    color: var(--text-secondary);
+    width: 15cqi;
+  }
+  .tab-item.active {
+    color: var(--active-blue);
+  }
+  .tab-icon {
+    width: 6.5cqi;
+    height: 6.5cqi;
+    fill: currentColor;
+  }
+  .tab-text {
+    font-size: 2.5cqi;
+  }
+</style>
+</head>
+<body>
+  <div id="app">
+    <div class="status-bar">
+      <div class="time-status">20:56</div>
+      <div class="dynamic-island">
+        <div class="di-icon"></div>
+        <div class="di-wave"><div></div><div></div><div></div></div>
+      </div>
+      <div class="status-icons">
+        <svg class="icon-signal" viewBox="0 0 16 12">
+          <rect x="0" y="8" width="2.5" height="4" rx="1"/>
+          <rect x="4" y="5" width="2.5" height="7" rx="1"/>
+          <rect x="8" y="2" width="2.5" height="10" rx="1"/>
+          <rect x="12" y="0" width="2.5" height="12" rx="1"/>
+        </svg>
+        <svg class="icon-wifi" viewBox="0 0 16 12">
+          <path d="M8 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-6c-2 0-3.5 1-4.5 2l-1.5-1.5C3.5 4.5 5.5 4 8 4s4.5.5 6 2.5L12.5 8C11.5 7 10 6 8 6zm0-6C4.5 0 2 1.5 0 4l1.5 1.5C3 3.5 5 2 8 2s5 1.5 6.5 3.5L16 4C14 1.5 11.5 0 8 0z"/>
+        </svg>
+        <div class="battery-container">
+          <div class="battery-body">85</div>
+          <div class="battery-terminal"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header">
+      <div class="header-left">
+        <div class="my-avatar">韵任</div>
+        <div class="header-info">
+          <span class="header-name">冯韵任</span>
+          <span class="header-sub">飞书个人用户</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <svg class="header-icon" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <svg class="header-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="list-container">
+      <div class="list-item">
+        <div class="avatar-container avatar-light">
+           <div class="inner-face"></div>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group"><span class="item-title">你的专属提效工具推荐</span></div>
+            <span class="item-time">2025年4月16日</span>
+          </div>
+          <div class="item-sub">来看看为你量身定制的效率工具</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-shield">
+          <svg class="inner-icon" viewBox="0 0 24 24"><path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4zm0 11l-4-4 1.41-1.41L12 10.17l5.59-5.59L19 6l-7 7z"/></svg>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group">
+              <span class="item-title">账号安全中心</span>
+              <span class="tag bot">机器人</span>
+            </div>
+            <span class="item-time">15:49</span>
+          </div>
+          <div class="item-sub">安全登录通知</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-doc">
+          <svg class="inner-icon" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group">
+              <span class="item-title">云文档助手</span>
+              <span class="tag bot">机器人</span>
+            </div>
+            <span class="item-time">2025年10月27日</span>
+          </div>
+          <div class="item-sub">点赞提醒</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-contact">
+          <svg class="inner-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group">
+              <span class="item-title">联系人助手</span>
+              <span class="tag bot">机器人</span>
+            </div>
+            <span class="item-time">2025年10月27日</span>
+          </div>
+          <div class="item-sub">联系人申请</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-bot">
+           <svg class="inner-icon" viewBox="0 0 24 24"><path d="M19 6h-2V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9V4zm5 11H10v-2h4v2z"/></svg>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group">
+              <span class="item-title">冯韵任的飞书助手</span>
+              <span class="tag official">官方</span>
+            </div>
+            <span class="item-time">2025年7月8日</span>
+          </div>
+          <div class="item-sub">飞书助手：飞书多款 AI 产品焕新登场，抢先了解核心...</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-purple">
+          <svg class="inner-icon" viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group"><span class="item-title">你的专属提效工具</span></div>
+            <span class="item-time">2025年5月9日</span>
+          </div>
+          <div class="item-sub">多维表格助手提及了你</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-light">
+           <div class="inner-face"></div>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group"><span class="item-title">你的专属提效工具推荐</span></div>
+            <span class="item-time">2025年4月10日</span>
+          </div>
+          <div class="item-sub">来选择你的第一份多维表格效率工具吧</div>
+        </div>
+      </div>
+
+       <div class="list-item">
+        <div class="avatar-container avatar-purple">
+          <svg class="inner-icon" viewBox="0 0 24 24"><path d="M12 2L2 12l10 10 10-10L12 2z"/></svg>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group"><span class="item-title">多维表格：你的职场加速器</span></div>
+            <span class="item-time">2025年4月9日</span>
+          </div>
+          <div class="item-sub">多维表格助手提及了你</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-orange">
+          <svg class="inner-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group">
+              <span class="item-title">审批</span>
+              <span class="tag bot">机器人</span>
+            </div>
+            <span class="item-time">2025年4月8日</span>
+          </div>
+          <div class="item-sub">免费使用，快来开启审批之旅吧</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-teal">CS</div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group">
+              <span class="item-title">扫描全能王</span>
+              <span class="tag bot">机器人</span>
+            </div>
+            <span class="item-time">2025年4月8日</span>
+          </div>
+          <div class="item-sub">欢迎使用扫描全能王！</div>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div class="avatar-container avatar-contact">
+           <svg class="inner-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="item-content">
+          <div class="item-row-top">
+            <div class="title-group">
+              <span class="item-title">管理员小助手</span>
+              <span class="tag bot">机器人</span>
+            </div>
+            <span class="item-time">2025年4月8日</span>
+          </div>
+          <div class="item-sub">...</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item active">
+        <svg class="tab-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        <span class="tab-text">消息</span>
+      </div>
+      <div class="tab-item">
+        <svg class="tab-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><rect x="8" y="13" width="8" height="4" rx="1"/></svg>
+        <span class="tab-text">日历</span>
+      </div>
+      <div class="tab-item">
+        <svg class="tab-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="tab-text">工作台</span>
+      </div>
+      <div class="tab-item">
+        <svg class="tab-icon" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+        <span class="tab-text">云文档</span>
+      </div>
+      <div class="tab-item">
+        <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/><path d="M20 12v-2h-4v2h4z"/></svg>
+        <span class="tab-text">通讯录</span>
+      </div>
+      <div class="tab-item">
+        <svg class="tab-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        <span class="tab-text">更多</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

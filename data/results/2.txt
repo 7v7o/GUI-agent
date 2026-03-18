@@ -1,0 +1,6 @@
+The screenshot shows the home page of a mobile application (likely Meituan) featuring a vibrant, content-rich layout. The overall structure consists of a scrollable main body and a fixed bottom tab bar. 
+1. Top Section: A fixed-like status bar and location area sit above a sticky search bar on a deep pink/red gradient background (#ea2f5e). The search bar is a white pill containing text, a promo tag, a red search button, and a scan icon to its right. Below it are three promo banners with distinct color schemes (blue, red gradient, light blue).
+2. Grid Menu: A white block with rounded top corners overlaps the pink background. It contains a 5x3 grid of categorized icons with text labels, and a small carousel indicator at the bottom.
+3. Feed Section: A 2-column masonry-style grid on a light gray background. Cards feature bold titles, colored tags, placeholder images with overlaid text, multi-level pricing, and discount tags. 
+4. Fixed Elements: A side tab '资质与规则' is attached to the right edge. The bottom navigation bar has 5 items with distinct icons and red numerical badges on the 'Video' and 'Message' tabs. 
+The layout strictly uses Flexbox and CSS Grid for structural integrity, with precise color matching and typography calibration.

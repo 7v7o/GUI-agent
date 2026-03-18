@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alipay GUI Clone - High Fidelity</title>
+    <style>
+        :root {
+            --ali-blue: #1677ff;
+            --bg-gray: #f5f7f9;
+            --text-main: #333;
+            --text-sub: #999;
+            --card-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background-color: #000; /* 模拟手机边框颜色 */
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 模拟手机容器 */
+        .phone-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            background-color: var(--bg-gray);
+            overflow-y: auto;
+            position: relative;
+            scrollbar-width: none;
+        }
+        .phone-container::-webkit-scrollbar { display: none; }
+
+        /* 沉浸式顶部 */
+        .header-bg {
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 50%, #f5f7f9 100%);
+            padding: 40px 15px 15px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 模拟插画背景 (用CSS绘制简单的装饰) */
+        .header-bg::after {
+            content: "";
+            position: absolute;
+            right: -20px;
+            bottom: 20px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .location { font-size: 16px; font-weight: 500; flex-shrink: 0; }
+
+        .search-box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            height: 36px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            color: var(--ali-blue);
+            font-weight: bold;
+            padding-left: 10px;
+            border-left: 1px solid #eee;
+            margin-left: auto;
+        }
+
+        /* 核心入口 */
+        .main-nav {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; font-size: 13px; }
+        .nav-icon { 
+            width: 40px; height: 40px; margin-bottom: 8px; 
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+        }
+
+        /* 运营Banner */
+        .banner {
+            margin: 0 12px 15px;
+            height: 110px;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            border-radius: var(--card-radius);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 20px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 117, 140, 0.3);
+        }
+        .banner h2 { font-size: 22px; margin-bottom: 8px; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .banner-btn {
+            width: 80px;
+            background: white;
+            color: #ff4757;
+            text-align: center;
+            border-radius: 15px;
+            font-size: 12px;
+            padding: 4px 0;
+            font-weight: bold;
+        }
+
+        /* 金刚区 */
+        .service-grid {
+            background: white;
+            margin: 0 12px;
+            padding: 15px 0;
+            border-radius: var(--card-radius);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            row-gap: 15px;
+        }
+        .service-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: #444; }
+        .service-icon { 
+            width: 32px; height: 32px; border-radius: 8px; margin-bottom: 6px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+
+        /* 常用滚动 */
+        .common-section { background: white; margin: 10px 12px; padding: 12px; border-radius: var(--card-radius); }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .tag-blue { background: #e6f4ff; color: var(--ali-blue); padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+        
+        .scroll-wrapper {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 5px;
+            scrollbar-width: none;
+        }
+        .scroll-wrapper::-webkit-scrollbar { display: none; }
+        .scroll-item { flex-shrink: 0; width: 60px; text-align: center; font-size: 11px; }
+        .scroll-icon { width: 44px; height: 44px; margin: 0 auto 5px; background: #f8f8f8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+
+        /* 校园卡片 */
+        .campus-card {
+            margin: 10px 12px;
+            background: white;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+        }
+        .campus-header {
+            background: linear-gradient(to right, #e0f2ff, #fff);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .campus-logo { width: 36px; height: 36px; background: #5c7cff; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; }
+        .campus-nav { display: flex; border-top: 1px solid #f0f0f0; }
+        .campus-nav-item { flex: 1; text-align: center; padding: 12px; font-size: 12px; color: #666; }
+
+        /* 底部导航 */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 414px;
+            height: 60px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            border-top: 1px solid #eee;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; color: #666; position: relative; }
+        .tab-item.active { color: var(--ali-blue); }
+        .tab-icon { font-size: 22px; margin-bottom: 2px; }
+        .badge { position: absolute; top: 8px; right: 25%; background: #ff4d4f; color: white; border-radius: 8px; padding: 0 5px; font-size: 10px; border: 1px solid white; }
+
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <header class="header-bg">
+        <div class="top-bar">
+            <div class="location">成都 ▾</div>
+            <div class="search-box">
+                <span>🔍 一证通查</span>
+                <span class="search-btn">搜索</span>
+            </div>
+            <div style="font-size: 24px;">⊕</div>
+        </div>
+        
+        <nav class="main-nav">
+            <div class="nav-item"><div class="nav-icon">⚃</div>扫一扫</div>
+            <div class="nav-item"><div class="nav-icon">￥</div>收付款</div>
+            <div class="nav-item"><div class="nav-icon">✈</div>出行</div>
+            <div class="nav-item"><div class="nav-icon">🗂</div>卡包</div>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <h2>10亿红包发放中</h2>
+        <div class="banner-btn">立即前往</div>
+    </section>
+
+    <section class="service-grid">
+        <div class="service-item"><div class="service-icon" style="background:#fff7e6;">💰</div>支付宝荷包</div>
+        <div class="service-item"><div class="service-icon" style="background:#fff1f0;">📈</div>余额宝</div>
+        <div class="service-item"><div class="service-icon" style="background:#f6ffed;">🌳</div>蚂蚁森林</div>
+        <div class="service-item"><div class="service-icon" style="background:#fff7e6;">🐥</div>蚂蚁庄园</div>
+        <div class="service-item"><div class="service-icon" style="background:#e6f7ff;">📱</div>手机营业厅</div>
+        <div class="service-item"><div class="service-icon" style="background:#f9f0ff;">🛒</div>闪购极速版</div>
+        <div class="service-item"><div class="service-icon" style="background:#f6ffed;">🌲</div>芭芭农场</div>
+        <div class="service-item"><div class="service-icon" style="background:#fff0f6;">🎓</div>青春特权</div>
+        <div class="service-item"><div class="service-icon" style="background:#f0f0f0;">⠿</div>更多</div>
+    </section>
+
+    <section class="common-section">
+        <div class="section-header">
+            <span class="tag-blue">常用</span>
+            <span style="font-size: 12px; color: #999;">全部 〉</span>
+        </div>
+        <div class="scroll-wrapper">
+            <div class="scroll-item"><div class="scroll-icon">🍔</div>淘宝闪购</div>
+            <div class="scroll-item"><div class="scroll-icon">💳</div>支付校...</div>
+            <div class="scroll-item"><div class="scroll-icon">🦀</div>螃蟹账号</div>
+            <div class="scroll-item"><div class="scroll-icon">🧺</div>U 净</div>
+            <div class="scroll-item"><div class="scroll-icon">🚲</div>哈啰出行</div>
+        </div>
+    </section>
+
+    <section class="campus-card">
+        <div class="campus-header">
+            <div class="campus-logo">🎓</div>
+            <div style="font-weight: bold;">电子科技大学</div>
+        </div>
+        <div class="campus-nav">
+            <div class="campus-nav-item">校园课程表</div>
+            <div class="campus-nav-item" style="color: #1677ff;">更多服务</div>
+            <div class="campus-nav-item">校园社区</div>
+        </div>
+    </section>
+
+    <div style="height: 100px;"></div>
+
+    <nav class="tab-bar">
+        <div class="tab-item active"><span class="tab-icon">🧭</span>首页</div>
+        <div class="tab-item"><span class="tab-icon">📈</span>理财</div>
+        <div class="tab-item">
+            <span class="tab-icon">💬</span>消息
+            <span class="badge">5</span>
+        </div>
+        <div class="tab-item"><span class="tab-icon">👤</span>我的</div>
+    </nav>
+</div>
+
+</body>
+</html>

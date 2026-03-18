@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <style>
+        :root {
+            --bg-black: #000000;
+            --card-bg: #1c1c1e;
+            --text-primary: #ffffff;
+            --text-secondary: #8e8e93;
+            --accent-blue: #0a84ff;
+            --tab-bg: rgba(28, 28, 30, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-black);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 393px;
+            height: 852px;
+            background-color: var(--bg-black);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 44px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .dynamic-island {
+            width: 110px;
+            height: 30px;
+            background: #000;
+            border-radius: 15px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+
+        .dynamic-island-content {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .island-img {
+            width: 16px;
+            height: 16px;
+            background: linear-gradient(45deg, #f09433, #e6683c);
+            border-radius: 2px;
+        }
+
+        .island-wave {
+            width: 12px;
+            height: 8px;
+            display: flex;
+            gap: 1px;
+            align-items: flex-end;
+        }
+
+        .island-wave span {
+            width: 2px;
+            background: #f09433;
+            border-radius: 1px;
+        }
+
+        .status-right {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .battery {
+            background: #34c759;
+            color: #000;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-size: 10px;
+        }
+
+        /* Header */
+        .header {
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .profile-icon {
+            width: 32px;
+            height: 32px;
+            background: #3a3a3c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Scrollable Content */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 20px 100px 20px;
+            scrollbar-width: none;
+        }
+
+        .content::-webkit-scrollbar {
+            display: none;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 0 0 15px 0;
+            font-weight: 700;
+        }
+
+        .search-bar {
+            background: var(--card-bg);
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            margin-bottom: 25px;
+        }
+
+        .search-bar span {
+            color: var(--text-secondary);
+            flex: 1;
+            font-size: 16px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: '>';
+            margin-left: 8px;
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Horizontal Scroll */
+        .horizontal-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 25px;
+            scrollbar-width: none;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .device-card {
+            min-width: 160px;
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 20px 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .device-img-placeholder {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .iphone-mock {
+            width: 35px;
+            height: 70px;
+            background: linear-gradient(to bottom, #7fb5d1, #3a5a78);
+            border-radius: 4px;
+            border: 1px solid #555;
+        }
+
+        .airpods-mock {
+            width: 60px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .airpod {
+            width: 15px;
+            height: 30px;
+            background: #fff;
+            border-radius: 10px 10px 5px 5px;
+        }
+
+        .device-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .device-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Vertical List */
+        .tool-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .tool-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .tool-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-text {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Services */
+        .service-card {
+            width: 160px;
+            height: 160px;
+            background: var(--card-bg);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .icloud-icon {
+            width: 50px;
+            height: 35px;
+            background: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Tab Bar */
+        .tab-bar {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 64px;
+            background: var(--tab-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 10px;
+            z-index: 100;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .tab-item.active {
+            background: rgba(255,255,255,0.1);
+            height: 54px;
+            border-radius: 27px;
+            justify-content: center;
+        }
+
+        .tab-item span {
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .tab-item.active span {
+            color: var(--accent-blue);
+        }
+
+        .tab-icon {
+            width: 22px;
+            height: 22px;
+            fill: var(--text-secondary);
+        }
+
+        .tab-item.active .tab-icon {
+            fill: var(--accent-blue);
+        }
+
+        svg {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span>20:54</span>
+            <div class="dynamic-island">
+                <div class="dynamic-island-content">
+                    <div class="island-img"></div>
+                    <div class="island-wave">
+                        <span style="height: 4px;"></span>
+                        <span style="height: 7px;"></span>
+                        <span style="height: 5px;"></span>
+                    </div>
+                </div>
+                <div style="width: 12px; height: 12px; border: 2px solid #f09433; border-radius: 50%;"></div>
+            </div>
+            <div class="status-right">
+                <svg width="16" height="12" viewBox="0 0 16 12"><path d="M0 10h2v2H0v-2zm3-3h2v5H3V7zm3-3h2v8H6V4zm3-3h2v11H9V1z" fill="white"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2c-3 0-5.5 1.5-7 3.5L8 12l7-6.5C13.5 3.5 11 2 8 2z" fill="white"/></svg>
+                <div class="battery">85</div>
+            </div>
+        </div>
+
+        <!-- Header Profile -->
+        <div class="header">
+            <div class="profile-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <h1>支持</h1>
+            
+            <div class="search-bar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#8e8e93" style="margin-right: 8px;"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <span>搜索主题</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#8e8e93"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+            </div>
+
+            <div class="section-title">我的设备</div>
+            
+            <div class="horizontal-scroll">
+                <div class="device-card">
+                    <div class="device-img-placeholder">
+                        <div class="iphone-mock"></div>
+                    </div>
+                    <div class="device-name">日行一膳</div>
+                    <div class="device-desc">此 iPhone 15 Pro Max</div>
+                </div>
+                <div class="device-card">
+                    <div class="device-img-placeholder">
+                        <div class="airpods-mock">
+                            <div class="airpod"></div>
+                            <div class="airpod"></div>
+                        </div>
+                    </div>
+                    <div class="device-name">日行一饿</div>
+                    <div class="device-desc">已配对的 AirPods Pro</div>
+                </div>
+                <div class="device-card" style="min-width: 40px; opacity: 0.3;"></div>
+            </div>
+
+            <div class="section-title" style="margin-top: 10px;">支持工具</div>
+            <div class="tool-list">
+                <div class="tool-item">
+                    <div class="tool-icon" style="background: #2c2c2e;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#ff9500"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                    </div>
+                    <div class="tool-text">管理订阅</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon" style="background: #2c2c2e;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#8e8e93"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                    </div>
+                    <div class="tool-text">重设密码</div>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-icon" style="background: #fff;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#ff3b30"><path d="M18.71 15.19a6.24 6.24 0 0 1-3.12 5.41 6.24 6.24 0 0 1-6.24 0 6.24 6.24 0 0 1-3.12-5.41c0-3.45 2.8-6.24 6.24-6.24s6.24 2.79 6.24 6.24zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                    </div>
+                    <div class="tool-text">AppleCare 和保修</div>
+                </div>
+            </div>
+
+            <div class="section-title">我的服务</div>
+            <div class="service-card">
+                <div class="icloud-icon">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="#0a84ff"><path d="M17.5 19c-3.037 0-5.5-2.463-5.5-5.5 0-3.037 2.463-5.5 5.5-5.5 1.607 0 3.059.691 4.072 1.793.359-.191.764-.293 1.178-.293 1.381 0 2.5 1.119 2.5 2.5 0 1.381-1.119 2.5-2.5 2.5-.414 0-.819-.102-1.178-.293C20.559 18.309 19.107 19 17.5 19zM6.5 19c-2.485 0-4.5-2.015-4.5-4.5 0-2.485 2.015-4.5 4.5-4.5.724 0 1.402.171 2.002.474C9.284 8.21 11.214 7 13.5 7c3.037 0 5.5 2.463 5.5 5.5 0 3.037-2.463 5.5-5.5 5.5-.724 0-1.402-.171-2.002-.474C10.716 18.79 8.786 20 6.5 20z"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+            <div class="tab-item active">
+                <svg class="tab-icon" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+                <span>支持</span>
+            </div>
+            <div class="tab-item">
+                <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span>地点</span>
+            </div>
+            <div class="tab-item">
+                <svg class="tab-icon" viewBox="0 0 24 24"><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+                <span>视频</span>
+            </div>
+            <div class="tab-item">
+                <svg class="tab-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/><path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                <span>活动</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>"

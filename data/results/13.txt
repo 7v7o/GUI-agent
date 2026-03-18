@@ -1,0 +1,16 @@
+The page is a mobile application interface, likely a digital wallet or lifestyle super-app, featuring a deep blue to light purple vertical gradient layout. 
+
+1. **Overall Structure**: The layout is a vertical flex container. It starts with a fixed deep blue header containing the status bar, location, and search. Below is a scrollable body area. The top of the scrollable area shares the deep blue background, housing four primary action buttons. This transitions into a promotional banner with a curved bottom edge. Below this is a 2x5 grid menu on a light purple background, followed by a toggle switch, a notifications card, and another promotional banner. The bottom features a fixed tab bar with five items.
+2. **Color System**: 
+   - Primary: Deep Blue (`#05158c` to `#163eea`) used in the header and top background.
+   - Background: Light Purple/Grey (`#f4f5fa`) for the main scrollable area.
+   - Text: White (`#ffffff`) on blue backgrounds, Dark Grey (`#333333`) for primary text, Light Grey (`#999999`) for secondary text.
+   - Accents: Red/Orange gradients for buttons and badges, various pastel colors for grid icons.
+3. **Key Components**: 
+   - **Header**: Location dropdown ('Singapore'), pill-shaped white search bar with an icon, divider, and blue 'Search' text, plus a '+' icon.
+   - **Top Actions**: Four large, thin-stroked white icons (Scan, Pay/Collect, Transport, Pocket).
+   - **Promo Banner 1**: Festive theme with text '畅游狮城 享笔笔减', '甄选商家汇率更划算', and a gradient '马上领' button.
+   - **Grid Menu**: 10 items (Exchange, Tax refund, Remit, Ride-Hailing, Attractions, Hotels, SIM&Wi-Fi, Flights, Cheers, Travel AI) with custom icons.
+   - **Toggle**: Pill-shaped switch (Overseas/Domestic).
+   - **Notifications**: White card with 'Recent' header and two list items showing activity and time.
+   - **Tab Bar**: Fixed bottom navigation (Reco., Fortune, Coupons, Avatar with '新消息' badge, Me).
