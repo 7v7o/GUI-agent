@@ -1,0 +1,5 @@
+model: 'qwen3.5-flash-2026-02-23'
+out_name: 'qwen3.5-flash-2026-02-23'
+base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+api_key: ""
+
